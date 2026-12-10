@@ -54,7 +54,6 @@
             padding: 16px;
         }
 
-        /* Top Bar & Hero */
         .top-bar {
             display: flex;
             align-items: center;
@@ -147,7 +146,6 @@
             background: var(--pink-accent);
         }
 
-        /* Navigation Tabs */
         .nav-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -178,7 +176,6 @@
             box-shadow: 0 4px 14px rgba(223, 124, 164, 0.16);
         }
 
-        /* Section Blocks */
         .section-block {
             background: var(--bg-white);
             border: 1.5px solid var(--pink-border);
@@ -225,7 +222,6 @@
             color: var(--text-muted);
         }
 
-        /* Services */
         .services-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -306,7 +302,6 @@
             color: var(--text-muted);
         }
 
-        /* Dates & Times */
         .dates-row {
             display: flex;
             gap: 9px;
@@ -376,7 +371,6 @@
             background: #fff0f5;
         }
 
-        /* Form Inputs */
         .form-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -411,7 +405,6 @@
             background: var(--bg-white);
         }
 
-        /* Summary & Actions */
         .summary-card {
             background: var(--pink-tint);
             border: 1.5px solid var(--pink-border);
@@ -488,7 +481,6 @@
             color: #ffffff;
         }
 
-        /* Filter Pills & Cards */
         .filter-row {
             display: flex;
             gap: 8px;
@@ -627,7 +619,6 @@
             color: var(--text-dark);
         }
 
-        /* Bottom Bar */
         .bottom-bar {
             position: fixed;
             bottom: 0;
@@ -647,7 +638,6 @@
             justify-content: center;
         }
 
-        /* Modals */
         .modal-bg {
             position: fixed;
             inset: 0;
@@ -871,7 +861,6 @@
         </button>
     </nav>
 
-    <!-- 1. قسم حجز الموعد -->
     <div id="viewBooking">
         <section class="section-block">
             <div class="block-head">
@@ -955,7 +944,6 @@
         </div>
     </div>
 
-    <!-- 2. قسم الباقات والعروض -->
     <div id="viewPackages" style="display: none;">
         <section class="section-block">
             <div class="block-head">
@@ -969,7 +957,6 @@
         </section>
     </div>
 
-    <!-- 3. قسم المنتجات -->
     <div id="viewProducts" style="display: none;">
         <section class="section-block">
             <div class="block-head">
@@ -1027,7 +1014,6 @@
         </button>
     </div>
 
-    <!-- 4. قسم المعرض -->
     <div id="viewGallery" style="display: none;">
         <section class="section-block">
             <div class="block-head">
@@ -1055,7 +1041,6 @@
     </div>
 </div>
 
-<!-- نافذة كلمة مرور الإدارة -->
 <div class="modal-bg" id="authModal">
     <div class="modal-card" style="max-width: 370px;">
         <div class="modal-head">
@@ -1070,7 +1055,6 @@
     </div>
 </div>
 
-<!-- نافذة لوحة الإدارة -->
 <div class="modal-bg" id="adminModal">
     <div class="modal-card">
         <div class="modal-head">
@@ -1084,7 +1068,6 @@
             <button type="button" class="admin-tab-btn" id="aTabRecords" onclick="switchAdminSection('records')">حجوزات وطلبات</button>
         </div>
 
-        <!-- تبويب الأوقات والخدمات -->
         <div id="adminSecGeneral">
             <div class="admin-box">
                 <strong style="display:block; margin-bottom:10px; color:var(--pink-deep);">معلومات الصالون وأوقات العمل</strong>
@@ -1139,7 +1122,6 @@
             <button type="button" class="action-btn btn-pink" onclick="saveGeneralSettings()">💾 حفظ إعدادات الصالون والخدمات</button>
         </div>
 
-        <!-- تبويب المنتجات والباقات والمعرض -->
         <div id="adminSecCatalog" style="display: none;">
             <div class="admin-box">
                 <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">إضافة / تعديل منتج</strong>
@@ -1217,7 +1199,6 @@
             </div>
         </div>
 
-        <!-- تبويب الحجوزات والطلبات -->
         <div id="adminSecRecords" style="display: none;">
             <div class="admin-box">
                 <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">الحجوزات المسجلة</strong>
@@ -1231,7 +1212,6 @@
     </div>
 </div>
 
-<!-- نافذة بطاقة التأكيد -->
 <div class="modal-bg" id="ticketModal">
     <div class="modal-card" style="max-width: 420px;">
         <div class="modal-head">
@@ -1271,7 +1251,7 @@
         shopName: "Mikasa",
         shopSub: "صالون نسائي للعناية والجمال ▪︎ أناقة ناعمة ومواعيد مريحة",
         hoursText: "يومياً: 10:00 صباحاً - 8:00 مساءً",
-        closedDay: "5", // الجمعة
+        closedDay: "5",
         whatsapp: "963947374842",
         blockedSlots: {},
         services: [
@@ -1293,6 +1273,10 @@
         orders: []
     };
 
+    function cloneData(obj) {
+        return JSON.parse(JSON.stringify(obj));
+    }
+
     let state = loadState();
     let selectedServices = [];
     let selectedDay = null;
@@ -1306,10 +1290,10 @@
     function loadState() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return structuredClone(DEFAULT_DATA);
-            return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+            if (!raw) return cloneData(DEFAULT_DATA);
+            return Object.assign(cloneData(DEFAULT_DATA), JSON.parse(raw));
         } catch (e) {
-            return structuredClone(DEFAULT_DATA);
+            return cloneData(DEFAULT_DATA);
         }
     }
 
@@ -1317,8 +1301,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function esc(str = "") {
-        return String(str)
+    function esc(str) {
+        return String(str || "")
             .replace(/&/g, "&amp;")
             .replace(/"/g, "&quot;")
             .replace(/</g, "&lt;")
@@ -1327,14 +1311,15 @@
 
     function formatMoney(val) {
         const num = Number(val) || 0;
-        return `$${Number.isInteger(num) ? num : num.toFixed(2)}`;
+        return "$" + (Number.isInteger(num) ? num : num.toFixed(2));
     }
 
-    function isoDate(d = new Date()) {
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
+    function isoDate(d) {
+        const dt = d || new Date();
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const day = String(dt.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
     }
 
     function getDaysList() {
@@ -1346,21 +1331,23 @@
             const d = new Date();
             d.setDate(d.getDate() + i);
             const dow = d.getDay();
+            const dayNum = d.getDate();
+            const monthName = monthsAr[d.getMonth()];
             list.push({
                 iso: isoDate(d),
                 dayName: daysAr[dow],
-                dayNum: d.getDate(),
-                monthName: monthsAr[d.getMonth()],
+                dayNum: dayNum,
+                monthName: monthName,
                 isToday: i === 0,
                 closed: dow === closedNum,
-                label: `${daysAr[dow]} ${d.getDate()} ${monthsAr[d.getMonth()]}`
+                label: daysAr[dow] + " " + dayNum + " " + monthName
             });
         }
         return list;
     }
 
     function renderHeader() {
-        document.title = `${state.shopName} | صالون نسائي وجمال`;
+        document.title = state.shopName + " | صالون نسائي وجمال";
         document.getElementById("heroShopName").textContent = state.shopName;
         document.getElementById("heroShopSub").textContent = state.shopSub;
         document.getElementById("heroHoursText").textContent = state.hoursText;
@@ -1371,7 +1358,7 @@
         if (state.closedDay === "none") {
             closedEl.textContent = "• مفتوح طوال الأسبوع";
         } else {
-            closedEl.textContent = `• عطلة: ${daysAr[Number(state.closedDay)] || ""}`;
+            closedEl.textContent = "• عطلة: " + (daysAr[Number(state.closedDay)] || "");
         }
     }
 
@@ -1388,11 +1375,9 @@
             products: "tabProducts",
             gallery: "tabGallery"
         };
-        Object.values(map).forEach(id => {
-            document.getElementById(id).style.display = "none";
-        });
-        Object.values(tabMap).forEach(id => {
-            document.getElementById(id).classList.remove("active");
+        Object.keys(map).forEach(function(k) {
+            document.getElementById(map[k]).style.display = "none";
+            document.getElementById(tabMap[k]).classList.remove("active");
         });
         document.getElementById(map[view]).style.display = "block";
         document.getElementById(tabMap[view]).classList.add("active");
@@ -1402,33 +1387,33 @@
     function renderServices() {
         const box = document.getElementById("servicesContainer");
         if (!state.services.length) {
-            box.innerHTML = `<p class="block-hint" style="text-align:center; padding:12px;">لا توجد خدمات مضافة حالياً. يمكنك إضافتها من إدارة الصالون.</p>`;
+            box.innerHTML = '<p class="block-hint" style="text-align:center; padding:12px;">لا توجد خدمات مضافة حالياً. يمكنك إضافتها من إدارة الصالون.</p>';
             return;
         }
-        box.innerHTML = state.services.map(sv => {
-            const active = selectedServices.includes(sv.id);
-            return `
-                <div class="service-item ${active ? "selected" : ""}" onclick="toggleService('${sv.id}')">
-                    <div class="service-main">
-                        <div class="check-box">${active ? "✓" : ""}</div>
-                        <div>
-                            <div class="service-title">${esc(sv.name)}</div>
-                            ${sv.desc ? `<div class="service-desc">${esc(sv.desc)}</div>` : ""}
-                        </div>
-                    </div>
-                    <div class="service-meta">
-                        <div class="price-tag">${formatMoney(sv.price)}</div>
-                        <div class="duration-tag">${Number(sv.duration) || 30} د</div>
-                    </div>
-                </div>
-            `;
+        box.innerHTML = state.services.map(function(sv) {
+            const active = selectedServices.indexOf(sv.id) !== -1;
+            return (
+                '<div class="service-item ' + (active ? "selected" : "") + '" onclick="toggleService(\'' + sv.id + '\')">' +
+                    '<div class="service-main">' +
+                        '<div class="check-box">' + (active ? "✓" : "") + '</div>' +
+                        '<div>' +
+                            '<div class="service-title">' + esc(sv.name) + '</div>' +
+                            (sv.desc ? '<div class="service-desc">' + esc(sv.desc) + '</div>' : '') +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="service-meta">' +
+                        '<div class="price-tag">' + formatMoney(sv.price) + '</div>' +
+                        '<div class="duration-tag">' + (Number(sv.duration) || 30) + ' د</div>' +
+                    '</div>' +
+                '</div>'
+            );
         }).join("");
     }
 
     function toggleService(id) {
-        selectedServices = selectedServices.includes(id)
-            ? selectedServices.filter(x => x !== id)
-            : [...selectedServices, id];
+        const idx = selectedServices.indexOf(id);
+        if (idx !== -1) selectedServices.splice(idx, 1);
+        else selectedServices.push(id);
         renderServices();
         updateBookingSummary();
     }
@@ -1436,21 +1421,21 @@
     function renderDates() {
         const box = document.getElementById("datesContainer");
         const days = getDaysList();
-        const currentStillValid = selectedDay && !days.find(d => d.iso === selectedDay.iso)?.closed;
-        if (!currentStillValid) {
-            const firstOpen = days.find(d => !d.closed) || days[0];
+        const foundCurrent = selectedDay && days.find(function(d) { return d.iso === selectedDay.iso && !d.closed; });
+        if (!foundCurrent) {
+            const firstOpen = days.find(function(d) { return !d.closed; }) || days[0];
             selectedDay = { iso: firstOpen.iso, label: firstOpen.label };
             selectedSlot = null;
         }
-        box.innerHTML = days.map(d => {
+        box.innerHTML = days.map(function(d) {
             const isSel = selectedDay && selectedDay.iso === d.iso;
-            return `
-                <div class="day-chip ${isSel ? "active" : ""} ${d.closed ? "closed" : ""}" onclick="pickDay('${d.iso}', '${esc(d.label)}', ${d.closed})">
-                    <div class="day-name">${d.isToday ? "اليوم" : d.dayName}</div>
-                    <div class="day-num">${d.dayNum}</div>
-                    <div class="day-month">${d.closed ? "عطلة" : d.monthName}</div>
-                </div>
-            `;
+            return (
+                '<div class="day-chip ' + (isSel ? "active" : "") + ' ' + (d.closed ? "closed" : "") + '" onclick="pickDay(\'' + d.iso + '\', \'' + esc(d.label) + '\', ' + d.closed + ')">' +
+                    '<div class="day-name">' + (d.isToday ? "اليوم" : d.dayName) + '</div>' +
+                    '<div class="day-num">' + d.dayNum + '</div>' +
+                    '<div class="day-month">' + (d.closed ? "عطلة" : d.monthName) + '</div>' +
+                '</div>'
+            );
         }).join("");
         renderSlots();
         updateBookingSummary();
@@ -1461,30 +1446,29 @@
             toast("هذا اليوم عطلة للصالون");
             return;
         }
-        selectedDay = { iso, label };
+        selectedDay = { iso: iso, label: label };
         selectedSlot = null;
         renderDates();
     }
 
     function renderSlots() {
         const grid = document.getElementById("slotsContainer");
-        const dayIso = selectedDay?.iso || "";
+        const dayIso = selectedDay ? selectedDay.iso : "";
         const booked = state.bookings
-            .filter(b => b.dateIso === dayIso && b.status !== "cancelled")
-            .map(b => b.slot);
+            .filter(function(b) { return b.dateIso === dayIso && b.status !== "cancelled"; })
+            .map(function(b) { return b.slot; });
         const locked = state.blockedSlots[dayIso] || [];
 
-        grid.innerHTML = TIME_SLOTS.map(slot => {
-            const isUnavailable = booked.includes(slot) || locked.includes(slot);
+        grid.innerHTML = TIME_SLOTS.map(function(slot) {
+            const isUnavailable = booked.indexOf(slot) !== -1 || locked.indexOf(slot) !== -1;
             if (isUnavailable && selectedSlot === slot) selectedSlot = null;
             const isActive = selectedSlot === slot;
-            return `
-                <button type="button"
-                    class="slot-btn ${isUnavailable ? "locked" : ""} ${isActive ? "active" : ""}"
-                    ${isUnavailable ? "disabled" : `onclick="pickSlot('${slot}')"`}>
-                    ${slot}
-                </button>
-            `;
+            const attrs = isUnavailable ? "disabled" : 'onclick="pickSlot(\'' + slot + '\')"';
+            return (
+                '<button type="button" class="slot-btn ' + (isUnavailable ? "locked" : "") + ' ' + (isActive ? "active" : "") + '" ' + attrs + '>' +
+                    slot +
+                '</button>'
+            );
         }).join("");
         updateBookingSummary();
     }
@@ -1496,21 +1480,21 @@
 
     function getSelectedBookingItems() {
         const fromServices = state.services
-            .filter(s => selectedServices.includes(s.id))
-            .map(s => ({ title: s.name, price: Number(s.price) || 0, duration: Number(s.duration) || 30 }));
+            .filter(function(s) { return selectedServices.indexOf(s.id) !== -1; })
+            .map(function(s) { return { title: s.name, price: Number(s.price) || 0, duration: Number(s.duration) || 30 }; });
         const fromPackages = state.packages
-            .filter(p => selectedServices.includes("pkg_" + p.id))
-            .map(p => ({ title: `باقة: ${p.title}`, price: Number(p.price) || 0, duration: Number(p.duration) || 60 }));
-        return [...fromServices, ...fromPackages];
+            .filter(function(p) { return selectedServices.indexOf("pkg_" + p.id) !== -1; })
+            .map(function(p) { return { title: "باقة: " + p.title, price: Number(p.price) || 0, duration: Number(p.duration) || 60 }; });
+        return fromServices.concat(fromPackages);
     }
 
     function updateBookingSummary() {
         const items = getSelectedBookingItems();
-        const total = items.reduce((acc, x) => acc + x.price, 0);
-        const mins = items.reduce((acc, x) => acc + x.duration, 0);
-        document.getElementById("sumServices").textContent = items.length ? items.map(x => x.title).join(" + ") : "لم يتم اختيار خدمة";
-        document.getElementById("sumDateTime").textContent = (selectedDay && selectedSlot) ? `${selectedDay.label} • ${selectedSlot}` : "يرجى اختيار اليوم والوقت";
-        document.getElementById("sumDuration").textContent = `${mins} دقيقة`;
+        const total = items.reduce(function(acc, x) { return acc + x.price; }, 0);
+        const mins = items.reduce(function(acc, x) { return acc + x.duration; }, 0);
+        document.getElementById("sumServices").textContent = items.length ? items.map(function(x) { return x.title; }).join(" + ") : "لم يتم اختيار خدمة";
+        document.getElementById("sumDateTime").textContent = (selectedDay && selectedSlot) ? (selectedDay.label + " • " + selectedSlot) : "يرجى اختيار اليوم والوقت";
+        document.getElementById("sumDuration").textContent = mins + " دقيقة";
         document.getElementById("sumTotal").textContent = formatMoney(total);
     }
 
@@ -1520,19 +1504,19 @@
         const phone = document.getElementById("bookingPhone").value.trim();
         const loc = document.getElementById("bookingLocationType").value;
         const notes = document.getElementById("bookingNotes").value.trim();
-        const total = items.reduce((acc, x) => acc + x.price, 0);
+        const total = items.reduce(function(acc, x) { return acc + x.price; }, 0);
 
-        let lines = [
-            `حجز موعد في صالون ${state.shopName}`,
-            `الاسم: ${name}`,
-            `الموبايل: ${phone}`,
-            `اليوم: ${selectedDay?.label || ""}`,
-            `الوقت: ${selectedSlot || ""}`,
-            `المكان: ${loc}`,
-            `الخدمات: ${items.map(x => x.title).join(" + ")}`,
-            `المجموع: ${formatMoney(total)}`
+        const lines = [
+            "حجز موعد في صالون " + state.shopName,
+            "الاسم: " + name,
+            "الموبايل: " + phone,
+            "اليوم: " + (selectedDay ? selectedDay.label : ""),
+            "الوقت: " + (selectedSlot || ""),
+            "المكان: " + loc,
+            "الخدمات: " + items.map(function(x) { return x.title; }).join(" + "),
+            "المجموع: " + formatMoney(total)
         ];
-        if (notes) lines.push(`ملاحظات: ${notes}`);
+        if (notes) lines.push("ملاحظات: " + notes);
         return lines.join("\n");
     }
 
@@ -1547,32 +1531,31 @@
         if (!selectedDay || !selectedSlot) return toast("اختاري اليوم والوقت المناسب");
         if (!name || !phone) return toast("أدخلي الاسم ورقم الموبايل");
 
-        const total = items.reduce((acc, x) => acc + x.price, 0);
+        const total = items.reduce(function(acc, x) { return acc + x.price; }, 0);
         state.bookings.unshift({
             id: "bk_" + Date.now(),
-            name,
-            phone,
-            loc,
-            notes,
+            name: name,
+            phone: phone,
+            loc: loc,
+            notes: notes,
             dateIso: selectedDay.iso,
             dateLabel: selectedDay.label,
             slot: selectedSlot,
-            services: items.map(x => x.title),
-            total,
+            services: items.map(function(x) { return x.title; }),
+            total: total,
             status: "pending"
         });
         saveState();
 
         lastTicketMessage = buildBookingText();
         document.getElementById("ticketModalTitle").textContent = "تأكيد حجز الموعد";
-        document.getElementById("ticketBodyBox").innerHTML = `
-            <div class="summary-line"><span>الصالون:</span><strong>${esc(state.shopName)}</strong></div>
-            <div class="summary-line"><span>الاسم:</span><strong>${esc(name)}</strong></div>
-            <div class="summary-line"><span>الموعد:</span><strong>${esc(selectedDay.label)} • ${esc(selectedSlot)}</strong></div>
-            <div class="summary-line"><span>المكان:</span><strong>${esc(loc)}</strong></div>
-            <div class="summary-line"><span>الخدمات:</span><strong>${esc(items.map(x => x.title).join(" + "))}</strong></div>
-            <div class="summary-total-row"><strong>المجموع:</strong><span class="total-amount">${formatMoney(total)}</span></div>
-        `;
+        document.getElementById("ticketBodyBox").innerHTML =
+            '<div class="summary-line"><span>الصالون:</span><strong>' + esc(state.shopName) + '</strong></div>' +
+            '<div class="summary-line"><span>الاسم:</span><strong>' + esc(name) + '</strong></div>' +
+            '<div class="summary-line"><span>الموعد:</span><strong>' + esc(selectedDay.label) + ' • ' + esc(selectedSlot) + '</strong></div>' +
+            '<div class="summary-line"><span>المكان:</span><strong>' + esc(loc) + '</strong></div>' +
+            '<div class="summary-line"><span>الخدمات:</span><strong>' + esc(items.map(function(x) { return x.title; }).join(" + ")) + '</strong></div>' +
+            '<div class="summary-total-row"><strong>المجموع:</strong><span class="total-amount">' + formatMoney(total) + '</span></div>';
         document.getElementById("ticketModal").classList.add("open");
 
         document.getElementById("bookingName").value = "";
@@ -1586,41 +1569,41 @@
     function copyBookingSummary() {
         const items = getSelectedBookingItems();
         if (!items.length || !selectedDay || !selectedSlot) return toast("اختاري الخدمة واليوم والوقت أولاً");
-        navigator.clipboard.writeText(buildBookingText()).then(() => toast("تم نسخ ملخص الحجز"));
+        navigator.clipboard.writeText(buildBookingText()).then(function() { toast("تم نسخ ملخص الحجز"); });
     }
 
     function renderPackages() {
         const box = document.getElementById("packagesContainer");
         if (!state.packages.length) {
-            box.innerHTML = `<p class="block-hint" style="text-align:center; padding:12px;">لا توجد باقات حالياً.</p>`;
+            box.innerHTML = '<p class="block-hint" style="text-align:center; padding:12px;">لا توجد باقات حالياً.</p>';
             return;
         }
-        box.innerHTML = state.packages.map(pk => {
+        box.innerHTML = state.packages.map(function(pk) {
             const key = "pkg_" + pk.id;
-            const added = selectedServices.includes(key);
-            return `
-                <div class="item-card">
-                    <div class="item-body">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-                            <div>
-                                <div class="item-name">${esc(pk.title)}</div>
-                                <div class="item-desc">${esc(pk.desc || "")}</div>
-                            </div>
-                            <span class="price-tag">${formatMoney(pk.price)}</span>
-                        </div>
-                        <button type="button" class="action-btn ${added ? "btn-soft" : "btn-pink"}" style="padding:10px; font-size:0.88rem;" onclick="togglePackageInBooking('${key}')">
-                            ${added ? "✓ مضافة للحجز (إلغاء الإضافة)" : "+ إضافة الباقة إلى الحجز"}
-                        </button>
-                    </div>
-                </div>
-            `;
+            const added = selectedServices.indexOf(key) !== -1;
+            return (
+                '<div class="item-card">' +
+                    '<div class="item-body">' +
+                        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">' +
+                            '<div>' +
+                                '<div class="item-name">' + esc(pk.title) + '</div>' +
+                                '<div class="item-desc">' + esc(pk.desc || "") + '</div>' +
+                            '</div>' +
+                            '<span class="price-tag">' + formatMoney(pk.price) + '</span>' +
+                        '</div>' +
+                        '<button type="button" class="action-btn ' + (added ? "btn-soft" : "btn-pink") + '" style="padding:10px; font-size:0.88rem;" onclick="togglePackageInBooking(\'' + key + '\')">' +
+                            (added ? "✓ مضافة للحجز (إلغاء الإضافة)" : "+ إضافة الباقة إلى الحجز") +
+                        '</button>' +
+                    '</div>' +
+                '</div>'
+            );
         }).join("");
     }
 
     function togglePackageInBooking(key) {
-        selectedServices = selectedServices.includes(key)
-            ? selectedServices.filter(x => x !== key)
-            : [...selectedServices, key];
+        const idx = selectedServices.indexOf(key);
+        if (idx !== -1) selectedServices.splice(idx, 1);
+        else selectedServices.push(key);
         renderPackages();
         updateBookingSummary();
         toast("تم تحديث قائمة الحجز");
@@ -1628,44 +1611,44 @@
 
     function setProductFilter(cat, btn) {
         productFilter = cat;
-        document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+        document.querySelectorAll(".filter-chip").forEach(function(c) { c.classList.remove("active"); });
         btn.classList.add("active");
         renderProducts();
     }
 
     function renderProducts() {
         const box = document.getElementById("productsContainer");
-        const list = state.products.filter(p => productFilter === "all" || p.cat === productFilter);
+        const list = state.products.filter(function(p) { return productFilter === "all" || p.cat === productFilter; });
         if (!list.length) {
-            box.innerHTML = `<p class="block-hint" style="text-align:center; padding:12px;">لا توجد منتجات في هذا القسم.</p>`;
+            box.innerHTML = '<p class="block-hint" style="text-align:center; padding:12px;">لا توجد منتجات في هذا القسم.</p>';
             return;
         }
-        box.innerHTML = list.map(p => {
+        box.innerHTML = list.map(function(p) {
             const qty = cart[p.id] || 0;
             const media = p.img
-                ? `<img src="${esc(p.img)}" alt="${esc(p.name)}">`
-                : `<span style="font-size:2rem; color:var(--pink-deep);">🌸</span>`;
+                ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '">'
+                : '<span style="font-size:2rem; color:var(--pink-deep);">🌸</span>';
             const ctrl = qty > 0
-                ? `<div class="qty-bar">
-                        <button type="button" class="qty-btn" onclick="changeQty('${p.id}', -1)">−</button>
-                        <strong>${qty}</strong>
-                        <button type="button" class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
-                   </div>`
-                : `<button type="button" class="action-btn btn-soft" style="padding:9px; font-size:0.88rem;" onclick="changeQty('${p.id}', 1)">+ إضافة للطلب</button>`;
-            return `
-                <div class="item-card">
-                    <div class="item-media">
-                        ${media}
-                        <span class="cat-pill-badge">${CAT_NAMES[p.cat] || "منتج"}</span>
-                    </div>
-                    <div class="item-body">
-                        <div class="item-name">${esc(p.name)}</div>
-                        ${p.desc ? `<div class="item-desc">${esc(p.desc)}</div>` : ""}
-                        <div class="price-tag" style="margin-bottom:10px;">${formatMoney(p.price)}</div>
-                        ${ctrl}
-                    </div>
-                </div>
-            `;
+                ? '<div class="qty-bar">' +
+                        '<button type="button" class="qty-btn" onclick="changeQty(\'' + p.id + '\', -1)">−</button>' +
+                        '<strong>' + qty + '</strong>' +
+                        '<button type="button" class="qty-btn" onclick="changeQty(\'' + p.id + '\', 1)">+</button>' +
+                   '</div>'
+                : '<button type="button" class="action-btn btn-soft" style="padding:9px; font-size:0.88rem;" onclick="changeQty(\'' + p.id + '\', 1)">+ إضافة للطلب</button>';
+            return (
+                '<div class="item-card">' +
+                    '<div class="item-media">' +
+                        media +
+                        '<span class="cat-pill-badge">' + (CAT_NAMES[p.cat] || "منتج") + '</span>' +
+                    '</div>' +
+                    '<div class="item-body">' +
+                        '<div class="item-name">' + esc(p.name) + '</div>' +
+                        (p.desc ? '<div class="item-desc">' + esc(p.desc) + '</div>' : '') +
+                        '<div class="price-tag" style="margin-bottom:10px;">' + formatMoney(p.price) + '</div>' +
+                        ctrl +
+                    '</div>' +
+                '</div>'
+            );
         }).join("");
     }
 
@@ -1678,12 +1661,10 @@
     }
 
     function getCartItems() {
-        return Object.entries(cart)
-            .map(([id, qty]) => {
-                const prod = state.products.find(p => p.id === id);
-                return prod ? { prod, qty } : null;
-            })
-            .filter(Boolean);
+        return Object.keys(cart).map(function(id) {
+            const prod = state.products.find(function(p) { return p.id === id; });
+            return prod ? { prod: prod, qty: cart[id] } : null;
+        }).filter(Boolean);
     }
 
     function renderCartSummary() {
@@ -1696,10 +1677,10 @@
             return;
         }
         let total = 0;
-        linesBox.innerHTML = items.map(({ prod, qty }) => {
-            const sub = (Number(prod.price) || 0) * qty;
+        linesBox.innerHTML = items.map(function(entry) {
+            const sub = (Number(entry.prod.price) || 0) * entry.qty;
             total += sub;
-            return `<div class="summary-line"><span>${esc(prod.name)} × ${qty}</span><strong>${formatMoney(sub)}</strong></div>`;
+            return '<div class="summary-line"><span>' + esc(entry.prod.name) + ' × ' + entry.qty + '</span><strong>' + formatMoney(sub) + '</strong></div>';
         }).join("");
         totalEl.textContent = formatMoney(total);
     }
@@ -1713,40 +1694,39 @@
         if (!name || !phone) return toast("أدخلي الاسم ورقم الموبايل");
 
         let total = 0;
-        const summaryList = items.map(({ prod, qty }) => {
-            const sub = (Number(prod.price) || 0) * qty;
+        const summaryList = items.map(function(entry) {
+            const sub = (Number(entry.prod.price) || 0) * entry.qty;
             total += sub;
-            return `${prod.name} × ${qty} (${formatMoney(sub)})`;
+            return entry.prod.name + " × " + entry.qty + " (" + formatMoney(sub) + ")";
         });
 
         state.orders.unshift({
             id: "or_" + Date.now(),
-            name,
-            phone,
-            addr,
+            name: name,
+            phone: phone,
+            addr: addr,
             items: summaryList,
-            total,
+            total: total,
             status: "pending"
         });
         saveState();
 
         const msgParts = [
-            `طلب منتجات من صالون ${state.shopName}`,
-            `الاسم: ${name}`,
-            `الموبايل: ${phone}`,
-            `المنتجات: ${summaryList.join(" ، ")}`,
-            `المجموع: ${formatMoney(total)}`
+            "طلب منتجات من صالون " + state.shopName,
+            "الاسم: " + name,
+            "الموبايل: " + phone,
+            "المنتجات: " + summaryList.join(" ، "),
+            "المجموع: " + formatMoney(total)
         ];
-        if (addr) msgParts.push(`العنوان / ملاحظات: ${addr}`);
+        if (addr) msgParts.push("العنوان / ملاحظات: " + addr);
         lastTicketMessage = msgParts.join("\n");
 
         document.getElementById("ticketModalTitle").textContent = "تأكيد طلب المنتجات";
-        document.getElementById("ticketBodyBox").innerHTML = `
-            <div class="summary-line"><span>الصالون:</span><strong>${esc(state.shopName)}</strong></div>
-            <div class="summary-line"><span>الاسم:</span><strong>${esc(name)}</strong></div>
-            <div class="summary-line"><span>المنتجات:</span><strong>${esc(summaryList.join(" ، "))}</strong></div>
-            <div class="summary-total-row"><strong>المجموع:</strong><span class="total-amount">${formatMoney(total)}</span></div>
-        `;
+        document.getElementById("ticketBodyBox").innerHTML =
+            '<div class="summary-line"><span>الصالون:</span><strong>' + esc(state.shopName) + '</strong></div>' +
+            '<div class="summary-line"><span>الاسم:</span><strong>' + esc(name) + '</strong></div>' +
+            '<div class="summary-line"><span>المنتجات:</span><strong>' + esc(summaryList.join(" ، ")) + '</strong></div>' +
+            '<div class="summary-total-row"><strong>المجموع:</strong><span class="total-amount">' + formatMoney(total) + '</span></div>';
         document.getElementById("ticketModal").classList.add("open");
 
         cart = {};
@@ -1761,15 +1741,17 @@
     function renderGallery() {
         const box = document.getElementById("galleryContainer");
         if (!state.gallery.length) {
-            box.innerHTML = `<p class="block-hint" style="grid-column: 1 / -1; text-align:center; padding:12px;">لا توجد صور في المعرض بعد. يمكنك إضافتها من لوحة الإدارة.</p>`;
+            box.innerHTML = '<p class="block-hint" style="grid-column: 1 / -1; text-align:center; padding:12px;">لا توجد صور في المعرض بعد. يمكنك إضافتها من لوحة الإدارة.</p>';
             return;
         }
-        box.innerHTML = state.gallery.map(g => `
-            <div class="gallery-card">
-                <img src="${esc(g.img)}" alt="${esc(g.caption || "إطلالة")}">
-                ${g.caption ? `<div class="gallery-caption">${esc(g.caption)}</div>` : ""}
-            </div>
-        `).join("");
+        box.innerHTML = state.gallery.map(function(g) {
+            return (
+                '<div class="gallery-card">' +
+                    '<img src="' + esc(g.img) + '" alt="' + esc(g.caption || "إطلالة") + '">' +
+                    (g.caption ? '<div class="gallery-caption">' + esc(g.caption) + '</div>' : '') +
+                '</div>'
+            );
+        }).join("");
     }
 
     function closeTicketModal() {
@@ -1778,18 +1760,17 @@
 
     function sendTicketWhatsapp() {
         const num = (state.whatsapp || "963947374842").replace(/\D/g, "");
-        window.open(`https://wa.me/${num}?text=${encodeURIComponent(lastTicketMessage)}`, "_blank");
+        window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(lastTicketMessage), "_blank");
     }
 
     function copyTicketText() {
-        navigator.clipboard.writeText(lastTicketMessage).then(() => toast("تم نسخ التفاصيل"));
+        navigator.clipboard.writeText(lastTicketMessage).then(function() { toast("تم نسخ التفاصيل"); });
     }
 
-    /* الإدارة */
     function openAdminAuth() {
         document.getElementById("adminPassInput").value = "";
         document.getElementById("authModal").classList.add("open");
-        setTimeout(() => document.getElementById("adminPassInput").focus(), 80);
+        setTimeout(function() { document.getElementById("adminPassInput").focus(); }, 80);
     }
 
     function closeAuthModal() {
@@ -1813,7 +1794,7 @@
         document.getElementById("cfgWhatsapp").value = state.whatsapp;
 
         const sel = document.getElementById("adminSlotDate");
-        sel.innerHTML = getDaysList().map(d => `<option value="${d.iso}">${d.label}</option>`).join("");
+        sel.innerHTML = getDaysList().map(function(d) { return '<option value="' + d.iso + '">' + d.label + '</option>'; }).join("");
         renderAdminBlockedSlots();
         renderAdminServices();
         renderAdminProducts();
@@ -1840,17 +1821,17 @@
     function renderAdminBlockedSlots() {
         const dayIso = document.getElementById("adminSlotDate").value;
         const locked = state.blockedSlots[dayIso] || [];
-        document.getElementById("adminBlockedSlotsGrid").innerHTML = TIME_SLOTS.map(slot => `
-            <button type="button" class="slot-admin-btn ${locked.includes(slot) ? "blocked" : ""}" onclick="toggleLockSlot('${dayIso}', '${slot}')">
-                ${slot}
-            </button>
-        `).join("");
+        document.getElementById("adminBlockedSlotsGrid").innerHTML = TIME_SLOTS.map(function(slot) {
+            return '<button type="button" class="slot-admin-btn ' + (locked.indexOf(slot) !== -1 ? "blocked" : "") + '" onclick="toggleLockSlot(\'' + dayIso + '\', \'' + slot + '\')">' + slot + '</button>';
+        }).join("");
     }
 
     function toggleLockSlot(dayIso, slot) {
         if (!state.blockedSlots[dayIso]) state.blockedSlots[dayIso] = [];
         const arr = state.blockedSlots[dayIso];
-        state.blockedSlots[dayIso] = arr.includes(slot) ? arr.filter(x => x !== slot) : [...arr, slot];
+        const idx = arr.indexOf(slot);
+        if (idx !== -1) arr.splice(idx, 1);
+        else arr.push(slot);
         saveState();
         renderAdminBlockedSlots();
         renderSlots();
@@ -1859,14 +1840,16 @@
 
     function renderAdminServices() {
         const box = document.getElementById("adminServicesRows");
-        box.innerHTML = state.services.map((sv, i) => `
-            <div class="row-edit">
-                <input type="text" value="${esc(sv.name)}" data-i="${i}" data-f="name" placeholder="اسم الخدمة">
-                <input type="number" step="0.01" value="${sv.price}" data-i="${i}" data-f="price" placeholder="$">
-                <input type="number" value="${sv.duration}" data-i="${i}" data-f="duration" placeholder="دقيقة">
-                <button type="button" class="mini-btn mini-del" onclick="deleteServiceRow(${i})">✕</button>
-            </div>
-        `).join("");
+        box.innerHTML = state.services.map(function(sv, i) {
+            return (
+                '<div class="row-edit">' +
+                    '<input type="text" value="' + esc(sv.name) + '" data-i="' + i + '" data-f="name" placeholder="اسم الخدمة">' +
+                    '<input type="number" step="0.01" value="' + sv.price + '" data-i="' + i + '" data-f="price" placeholder="$">' +
+                    '<input type="number" value="' + sv.duration + '" data-i="' + i + '" data-f="duration" placeholder="دقيقة">' +
+                    '<button type="button" class="mini-btn mini-del" onclick="deleteServiceRow(' + i + ')">✕</button>' +
+                '</div>'
+            );
+        }).join("");
     }
 
     function addServiceRow() {
@@ -1880,11 +1863,11 @@
     }
 
     function saveGeneralSettings() {
-        document.querySelectorAll("#adminServicesRows input").forEach(inp => {
+        document.querySelectorAll("#adminServicesRows input").forEach(function(inp) {
             const idx = Number(inp.dataset.i);
             const field = inp.dataset.f;
             if (state.services[idx]) {
-                state.services[idx][field] = field === "name" ? inp.value.trim() : Number(inp.value) || 0;
+                state.services[idx][field] = field === "name" ? inp.value.trim() : (Number(inp.value) || 0);
             }
         });
         state.shopName = document.getElementById("cfgShopName").value.trim() || "Mikasa";
@@ -1903,9 +1886,9 @@
         const file = ev.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = e => {
+        reader.onload = function(e) {
             const img = new Image();
-            img.onload = () => {
+            img.onload = function() {
                 const canvas = document.createElement("canvas");
                 const scale = Math.min(1, 640 / img.width);
                 canvas.width = img.width * scale;
@@ -1932,9 +1915,11 @@
 
         const img = tempProdImg || url;
         if (id) {
-            state.products = state.products.map(p => p.id === id ? { ...p, cat, name, desc, price, img: img || p.img || "" } : p);
+            state.products = state.products.map(function(p) {
+                return p.id === id ? Object.assign({}, p, { cat: cat, name: name, desc: desc, price: price, img: img || p.img || "" }) : p;
+            });
         } else {
-            state.products.push({ id: "pr_" + Date.now(), cat, name, desc, price, img });
+            state.products.push({ id: "pr_" + Date.now(), cat: cat, name: name, desc: desc, price: price, img: img });
         }
         saveState();
         resetProdForm();
@@ -1944,14 +1929,14 @@
     }
 
     function editProdEntry(id) {
-        const p = state.products.find(x => x.id === id);
+        const p = state.products.find(function(x) { return x.id === id; });
         if (!p) return;
         document.getElementById("editProdId").value = p.id;
         document.getElementById("prodCatSelect").value = p.cat;
         document.getElementById("prodNameField").value = p.name;
         document.getElementById("prodDescField").value = p.desc || "";
         document.getElementById("prodPriceField").value = p.price;
-        document.getElementById("prodImgUrl").value = p.img && p.img.startsWith("http") ? p.img : "";
+        document.getElementById("prodImgUrl").value = p.img && p.img.indexOf("http") === 0 ? p.img : "";
         tempProdImg = "";
         document.getElementById("cancelProdEditBtn").style.display = "inline-flex";
     }
@@ -1968,7 +1953,7 @@
     }
 
     function deleteProdEntry(id) {
-        state.products = state.products.filter(x => x.id !== id);
+        state.products = state.products.filter(function(x) { return x.id !== id; });
         delete cart[id];
         saveState();
         renderProducts();
@@ -1978,15 +1963,17 @@
     }
 
     function renderAdminProducts() {
-        document.getElementById("adminProdList").innerHTML = state.products.map(p => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">
-                <div><strong>${esc(p.name)}</strong> <span style="color:var(--pink-deep); font-weight:700;">(${formatMoney(p.price)})</span></div>
-                <div style="display:flex; gap:6px;">
-                    <button type="button" class="mini-btn mini-edit" onclick="editProdEntry('${p.id}')">تعديل</button>
-                    <button type="button" class="mini-btn mini-del" onclick="deleteProdEntry('${p.id}')">حذف</button>
-                </div>
-            </div>
-        `).join("");
+        document.getElementById("adminProdList").innerHTML = state.products.map(function(p) {
+            return (
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">' +
+                    '<div><strong>' + esc(p.name) + '</strong> <span style="color:var(--pink-deep); font-weight:700;">(' + formatMoney(p.price) + ')</span></div>' +
+                    '<div style="display:flex; gap:6px;">' +
+                        '<button type="button" class="mini-btn mini-edit" onclick="editProdEntry(\'' + p.id + '\')">تعديل</button>' +
+                        '<button type="button" class="mini-btn mini-del" onclick="deleteProdEntry(\'' + p.id + '\')">حذف</button>' +
+                    '</div>' +
+                '</div>'
+            );
+        }).join("");
     }
 
     function addPackageEntry() {
@@ -1994,7 +1981,7 @@
         const desc = document.getElementById("pkgDescField").value.trim();
         const price = Number(document.getElementById("pkgPriceField").value) || 0;
         if (!title || price <= 0) return toast("أدخلي اسم الباقة وسعرها");
-        state.packages.push({ id: "pk_" + Date.now(), title, desc, price, duration: 75 });
+        state.packages.push({ id: "pk_" + Date.now(), title: title, desc: desc, price: price, duration: 75 });
         saveState();
         document.getElementById("pkgTitleField").value = "";
         document.getElementById("pkgDescField").value = "";
@@ -2005,8 +1992,8 @@
     }
 
     function deletePackageEntry(id) {
-        state.packages = state.packages.filter(x => x.id !== id);
-        selectedServices = selectedServices.filter(x => x !== "pkg_" + id);
+        state.packages = state.packages.filter(function(x) { return x.id !== id; });
+        selectedServices = selectedServices.filter(function(x) { return x !== "pkg_" + id; });
         saveState();
         renderPackages();
         updateBookingSummary();
@@ -2015,12 +2002,14 @@
     }
 
     function renderAdminPackages() {
-        document.getElementById("adminPkgList").innerHTML = state.packages.map(p => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">
-                <div><strong>${esc(p.title)}</strong> <span style="color:var(--pink-deep); font-weight:700;">(${formatMoney(p.price)})</span></div>
-                <button type="button" class="mini-btn mini-del" onclick="deletePackageEntry('${p.id}')">حذف</button>
-            </div>
-        `).join("");
+        document.getElementById("adminPkgList").innerHTML = state.packages.map(function(p) {
+            return (
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">' +
+                    '<div><strong>' + esc(p.title) + '</strong> <span style="color:var(--pink-deep); font-weight:700;">(' + formatMoney(p.price) + ')</span></div>' +
+                    '<button type="button" class="mini-btn mini-del" onclick="deletePackageEntry(\'' + p.id + '\')">حذف</button>' +
+                '</div>'
+            );
+        }).join("");
     }
 
     function addGalleryEntry() {
@@ -2028,7 +2017,7 @@
         const url = document.getElementById("galImgUrl").value.trim();
         const img = tempGalImg || url;
         if (!img) return toast("اختاري صورة أو ضعي رابطاً");
-        state.gallery.unshift({ id: "gl_" + Date.now(), caption, img });
+        state.gallery.unshift({ id: "gl_" + Date.now(), caption: caption, img: img });
         saveState();
         document.getElementById("galCaptionField").value = "";
         document.getElementById("galImgFile").value = "";
@@ -2040,7 +2029,7 @@
     }
 
     function deleteGalleryEntry(id) {
-        state.gallery = state.gallery.filter(x => x.id !== id);
+        state.gallery = state.gallery.filter(function(x) { return x.id !== id; });
         saveState();
         renderGallery();
         renderAdminGallery();
@@ -2048,12 +2037,14 @@
     }
 
     function renderAdminGallery() {
-        document.getElementById("adminGalList").innerHTML = state.gallery.map(g => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">
-                <span>${esc(g.caption || "صورة في المعرض")}</span>
-                <button type="button" class="mini-btn mini-del" onclick="deleteGalleryEntry('${g.id}')">حذف</button>
-            </div>
-        `).join("");
+        document.getElementById("adminGalList").innerHTML = state.gallery.map(function(g) {
+            return (
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">' +
+                    '<span>' + esc(g.caption || "صورة في المعرض") + '</span>' +
+                    '<button type="button" class="mini-btn mini-del" onclick="deleteGalleryEntry(\'' + g.id + '\')">حذف</button>' +
+                '</div>'
+            );
+        }).join("");
     }
 
     function renderAdminRecords() {
@@ -2061,58 +2052,64 @@
         const oBox = document.getElementById("adminOrdersList");
 
         bBox.innerHTML = state.bookings.length
-            ? state.bookings.map(b => `
-                <div style="padding:10px 0; border-top:1px solid var(--pink-border);">
-                    <div><strong>${esc(b.name)}</strong> • <span style="color:var(--pink-deep); font-weight:700;">${b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار"}</span></div>
-                    <div style="font-size:0.84rem; color:var(--text-muted);">${esc(b.phone)} • ${esc(b.dateLabel)} (${esc(b.slot)}) • ${esc(b.loc)}</div>
-                    <div style="font-size:0.86rem; font-weight:700; margin:4px 0;">${esc(b.services.join(" + "))} — ${formatMoney(b.total)}</div>
-                    <div style="display:flex; gap:6px; margin-top:6px;">
-                        <button type="button" class="mini-btn mini-ok" onclick="setBookingStatus('${b.id}', 'confirmed')">تأكيد</button>
-                        <button type="button" class="mini-btn mini-edit" onclick="setBookingStatus('${b.id}', 'cancelled')">إلغاء</button>
-                        <button type="button" class="mini-btn mini-del" onclick="removeBooking('${b.id}')">حذف</button>
-                    </div>
-                </div>
-            `).join("")
-            : `<p class="block-hint">لا توجد حجوزات بعد.</p>`;
+            ? state.bookings.map(function(b) {
+                const stText = b.status === "confirmed" ? "مؤكد" : (b.status === "cancelled" ? "ملغي" : "قيد الانتظار");
+                return (
+                    '<div style="padding:10px 0; border-top:1px solid var(--pink-border);">' +
+                        '<div><strong>' + esc(b.name) + '</strong> • <span style="color:var(--pink-deep); font-weight:700;">' + stText + '</span></div>' +
+                        '<div style="font-size:0.84rem; color:var(--text-muted);">' + esc(b.phone) + ' • ' + esc(b.dateLabel) + ' (' + esc(b.slot) + ') • ' + esc(b.loc) + '</div>' +
+                        '<div style="font-size:0.86rem; font-weight:700; margin:4px 0;">' + esc(b.services.join(" + ")) + ' — ' + formatMoney(b.total) + '</div>' +
+                        '<div style="display:flex; gap:6px; margin-top:6px;">' +
+                            '<button type="button" class="mini-btn mini-ok" onclick="setBookingStatus(\'' + b.id + '\', \'confirmed\')">تأكيد</button>' +
+                            '<button type="button" class="mini-btn mini-edit" onclick="setBookingStatus(\'' + b.id + '\', \'cancelled\')">إلغاء</button>' +
+                            '<button type="button" class="mini-btn mini-del" onclick="removeBooking(\'' + b.id + '\')">حذف</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join("")
+            : '<p class="block-hint">لا توجد حجوزات بعد.</p>';
 
         oBox.innerHTML = state.orders.length
-            ? state.orders.map(o => `
-                <div style="padding:10px 0; border-top:1px solid var(--pink-border);">
-                    <div><strong>${esc(o.name)}</strong> • <span style="color:var(--pink-deep); font-weight:700;">${o.status === "done" ? "مكتمل" : o.status === "cancelled" ? "ملغي" : "جديد"}</span></div>
-                    <div style="font-size:0.84rem; color:var(--text-muted);">${esc(o.phone)} ${o.addr ? "• " + esc(o.addr) : ""}</div>
-                    <div style="font-size:0.86rem; font-weight:700; margin:4px 0;">${esc(o.items.join(" ، "))} — ${formatMoney(o.total)}</div>
-                    <div style="display:flex; gap:6px; margin-top:6px;">
-                        <button type="button" class="mini-btn mini-ok" onclick="setOrderStatus('${o.id}', 'done')">مكتمل</button>
-                        <button type="button" class="mini-btn mini-edit" onclick="setOrderStatus('${o.id}', 'cancelled')">إلغاء</button>
-                        <button type="button" class="mini-btn mini-del" onclick="removeOrder('${o.id}')">حذف</button>
-                    </div>
-                </div>
-            `).join("")
-            : `<p class="block-hint">لا توجد طلبات منتجات بعد.</p>`;
+            ? state.orders.map(function(o) {
+                const stText = o.status === "done" ? "مكتمل" : (o.status === "cancelled" ? "ملغي" : "جديد");
+                return (
+                    '<div style="padding:10px 0; border-top:1px solid var(--pink-border);">' +
+                        '<div><strong>' + esc(o.name) + '</strong> • <span style="color:var(--pink-deep); font-weight:700;">' + stText + '</span></div>' +
+                        '<div style="font-size:0.84rem; color:var(--text-muted);">' + esc(o.phone) + (o.addr ? ' • ' + esc(o.addr) : '') + '</div>' +
+                        '<div style="font-size:0.86rem; font-weight:700; margin:4px 0;">' + esc(o.items.join(" ، ")) + ' — ' + formatMoney(o.total) + '</div>' +
+                        '<div style="display:flex; gap:6px; margin-top:6px;">' +
+                            '<button type="button" class="mini-btn mini-ok" onclick="setOrderStatus(\'' + o.id + '\', \'done\')">مكتمل</button>' +
+                            '<button type="button" class="mini-btn mini-edit" onclick="setOrderStatus(\'' + o.id + '\', \'cancelled\')">إلغاء</button>' +
+                            '<button type="button" class="mini-btn mini-del" onclick="removeOrder(\'' + o.id + '\')">حذف</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join("")
+            : '<p class="block-hint">لا توجد طلبات منتجات بعد.</p>';
     }
 
     function setBookingStatus(id, status) {
-        state.bookings = state.bookings.map(b => b.id === id ? { ...b, status } : b);
+        state.bookings = state.bookings.map(function(b) { return b.id === id ? Object.assign({}, b, { status: status }) : b; });
         saveState();
         renderSlots();
         renderAdminRecords();
     }
 
     function removeBooking(id) {
-        state.bookings = state.bookings.filter(b => b.id !== id);
+        state.bookings = state.bookings.filter(function(b) { return b.id !== id; });
         saveState();
         renderSlots();
         renderAdminRecords();
     }
 
     function setOrderStatus(id, status) {
-        state.orders = state.orders.map(o => o.id === id ? { ...o, status } : o);
+        state.orders = state.orders.map(function(o) { return o.id === id ? Object.assign({}, o, { status: status }) : o; });
         saveState();
         renderAdminRecords();
     }
 
     function removeOrder(id) {
-        state.orders = state.orders.filter(o => o.id !== id);
+        state.orders = state.orders.filter(function(o) { return o.id !== id; });
         saveState();
         renderAdminRecords();
     }
@@ -2121,7 +2118,7 @@
         const el = document.getElementById("toastBox");
         el.textContent = msg;
         el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 2600);
+        setTimeout(function() { el.classList.remove("show"); }, 2600);
     }
 
     renderHeader();
