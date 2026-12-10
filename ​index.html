@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mikasa | صالون نسائي وجمال</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='36' fill='%23fff5f9' stroke='%23e88cb0' stroke-width='5'/%3E%3Cg transform='translate(64,64)' fill='none' stroke='%23c95b88' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0-24c8 7 12 15 12 24 0 8-5 14-12 18-7-4-12-10-12-18 0-9 4-17 12-24z'/%3E%3Cpath d='M-24-4c9-2 17 2 24 8-7 7-15 10-24 8-7-2-11-7-10-16z'/%3E%3Cpath d='M24-4c-9-2-17 2-24 8 7 7 15 10 24 8 7-2 11-7 10-16z'/%3E%3Ccircle cx='0' cy='4' r='4' fill='%23f7c5d8'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-soft: #fff9fb;
+            --pink-tint: #fff1f6;
+            --pink-card: #ffe6f0;
+            --pink-pill: #ffd9e8;
+            --pink-border: #f4bfd4;
+            --pink-accent: #df7ca4;
+            --pink-deep: #b84c79;
+            --text-dark: #3b232d;
+            --text-muted: #7c5867;
+            --success: #2ea873;
+            --danger: #d94e67;
+            --radius-lg: 22px;
+            --radius-md: 15px;
+            --radius-sm: 11px;
+            --shadow-soft: 0 8px 24px rgba(223, 124, 164, 0.11);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.65;
+            min-height: 100vh;
+            padding-bottom: 96px;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(255, 217, 232, 0.45), transparent 36%),
+                radial-gradient(circle at 90% 20%, rgba(255, 230, 240, 0.55), transparent 40%),
+                radial-gradient(circle at 50% 92%, rgba(255, 241, 246, 0.7), transparent 45%);
+        }
+
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Top Bar & Hero */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .pill-btn {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            color: var(--pink-deep);
+            border-radius: 999px;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            background: var(--pink-pill);
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-lg);
+            padding: 24px 18px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 18px;
+        }
+
+        .brand-emblem {
+            width: 74px;
+            height: 74px;
+            margin: 0 auto 12px;
+            border-radius: 24px;
+            background: var(--pink-tint);
+            border: 1.5px solid var(--pink-border);
+            color: var(--pink-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-emblem svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .brand-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--pink-deep);
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-top: 4px;
+            margin-bottom: 14px;
+        }
+
+        .hours-strip {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--bg-white);
+            border: 1.5px solid var(--pink-border);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .hours-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pink-accent);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .nav-tab {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            color: var(--text-muted);
+            border-radius: var(--radius-md);
+            padding: 11px 6px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s ease;
+        }
+
+        .nav-tab.active {
+            background: var(--pink-pill);
+            border-color: var(--pink-accent);
+            color: var(--pink-deep);
+            box-shadow: 0 4px 14px rgba(223, 124, 164, 0.16);
+        }
+
+        /* Section Blocks */
+        .section-block {
+            background: var(--bg-white);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .block-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .block-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--pink-pill);
+            border: 1px solid var(--pink-accent);
+            color: var(--pink-deep);
+            font-size: 0.82rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .block-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .service-item {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-md);
+            padding: 13px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .service-item.selected {
+            background: var(--pink-card);
+            border-color: var(--pink-deep);
+        }
+
+        .service-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .check-box {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            border: 1.5px solid var(--pink-accent);
+            background: var(--bg-white);
+            color: var(--pink-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .service-item.selected .check-box {
+            background: var(--pink-deep);
+            border-color: var(--pink-deep);
+            color: #ffffff;
+        }
+
+        .service-title {
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+        }
+
+        .service-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .service-meta {
+            text-align: left;
+            flex-shrink: 0;
+        }
+
+        .price-tag {
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--pink-deep);
+        }
+
+        .duration-tag {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Dates & Times */
+        .dates-row {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .dates-row::-webkit-scrollbar { display: none; }
+
+        .day-chip {
+            min-width: 82px;
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-sm);
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.2s ease;
+        }
+
+        .day-chip.active {
+            background: var(--pink-deep);
+            border-color: var(--pink-deep);
+            color: #ffffff;
+        }
+
+        .day-chip.closed {
+            opacity: 0.42;
+            cursor: not-allowed;
+            background: #fdf2f6;
+        }
+
+        .day-name { font-size: 0.78rem; font-weight: 700; }
+        .day-num { font-size: 1.18rem; font-weight: 800; margin: 2px 0; }
+        .day-month { font-size: 0.75rem; opacity: 0.85; }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .slot-btn {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            color: var(--text-dark);
+            border-radius: var(--radius-sm);
+            padding: 10px 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .slot-btn.active {
+            background: var(--pink-deep);
+            border-color: var(--pink-deep);
+            color: #ffffff;
+        }
+
+        .slot-btn.locked {
+            opacity: 0.38;
+            text-decoration: line-through;
+            cursor: not-allowed;
+            background: #fff0f5;
+        }
+
+        /* Form Inputs */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-sm);
+            padding: 11px 13px;
+            font-size: 0.93rem;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--pink-deep);
+            background: var(--bg-white);
+        }
+
+        /* Summary & Actions */
+        .summary-card {
+            background: var(--pink-tint);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(223, 124, 164, 0.22);
+        }
+
+        .summary-line:last-of-type { border-bottom: none; }
+
+        .summary-total-row {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1.5px dashed var(--pink-accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--pink-deep);
+        }
+
+        .btn-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 100%;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+
+        .btn-pink {
+            background: var(--pink-deep);
+            color: #ffffff;
+        }
+
+        .btn-pink:hover {
+            background: #9f3c66;
+        }
+
+        .btn-soft {
+            background: var(--pink-tint);
+            color: var(--pink-deep);
+            border: 1.5px solid var(--pink-border);
+        }
+
+        .btn-wa {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        /* Filter Pills & Cards */
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+
+        .filter-row::-webkit-scrollbar { display: none; }
+
+        .filter-chip {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .filter-chip.active {
+            background: var(--pink-pill);
+            border-color: var(--pink-deep);
+            color: var(--pink-deep);
+        }
+
+        .cards-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .item-card {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .item-media {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: var(--pink-tint);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cat-pill-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--pink-border);
+            color: var(--pink-deep);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .item-body {
+            padding: 14px;
+        }
+
+        .item-name {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 4px 0 10px;
+        }
+
+        .qty-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-white);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 8px;
+            background: var(--pink-pill);
+            color: var(--pink-deep);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .gallery-card {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 9px 11px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 250, 252, 0.96);
+            backdrop-filter: blur(10px);
+            border-top: 1.5px solid var(--pink-border);
+            padding: 8px 16px;
+            z-index: 800;
+        }
+
+        .bottom-bar-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Modals */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(59, 35, 45, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-bg.open { display: flex; }
+
+        .modal-card {
+            background: var(--bg-white);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 580px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--pink-border);
+        }
+
+        .modal-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--pink-deep);
+        }
+
+        .x-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--pink-border);
+            background: var(--bg-soft);
+            color: var(--pink-deep);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .admin-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .admin-tab-btn {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            color: var(--text-muted);
+            border-radius: var(--radius-sm);
+            padding: 8px 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .admin-tab-btn.active {
+            background: var(--pink-pill);
+            border-color: var(--pink-deep);
+            color: var(--pink-deep);
+        }
+
+        .admin-box {
+            background: var(--bg-soft);
+            border: 1.5px solid var(--pink-border);
+            border-radius: var(--radius-md);
+            padding: 13px;
+            margin-bottom: 12px;
+        }
+
+        .row-edit {
+            display: grid;
+            grid-template-columns: 1fr 78px 66px 34px;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .row-edit input {
+            background: var(--bg-white);
+            border: 1px solid var(--pink-border);
+            border-radius: 8px;
+            padding: 7px 8px;
+            font-size: 0.84rem;
+            color: var(--text-dark);
+            width: 100%;
+        }
+
+        .mini-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mini-del { background: rgba(217, 78, 103, 0.14); color: var(--danger); }
+        .mini-edit { background: var(--pink-pill); color: var(--pink-deep); }
+        .mini-ok { background: rgba(46, 168, 115, 0.15); color: var(--success); }
+
+        .slots-admin {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .slot-admin-btn {
+            background: var(--bg-white);
+            border: 1px solid var(--pink-border);
+            border-radius: 8px;
+            padding: 7px 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .slot-admin-btn.blocked {
+            background: rgba(217, 78, 103, 0.14);
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: line-through;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 84px;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            background: var(--pink-deep);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s ease;
+            z-index: 2000;
+            max-width: 92%;
+            text-align: center;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <div class="top-bar">
+        <button type="button" class="pill-btn" onclick="openAdminAuth()">
+            <span>⚙️</span>
+            <span>إدارة وتعديل الصالون</span>
+        </button>
+        <span class="pill-btn" style="cursor: default;">
+            <span>🌸</span>
+            <span id="currencyBadge">العملة: $</span>
+        </span>
+    </div>
+
+    <header class="hero-card">
+        <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 10c7 6 10 13 10 20 0 7-4 12-10 15-6-3-10-8-10-15 0-7 3-14 10-20z"/>
+                <path d="M12 27c8-2 15 2 20 7-6 6-13 9-20 7-6-2-9-6-8-14z"/>
+                <path d="M52 27c-8-2-15 2-20 7 6 6 13 9 20 7 6-2 9-6 8-14z"/>
+                <circle cx="32" cy="34" r="3.5" fill="currentColor" opacity="0.25"/>
+            </svg>
+        </div>
+        <h1 class="brand-name" id="heroShopName">Mikasa</h1>
+        <p class="brand-sub" id="heroShopSub">صالون نسائي للعناية والجمال ▪︎ أناقة ناعمة ومواعيد مريحة</p>
+        <div class="hours-strip">
+            <span class="hours-dot"></span>
+            <span id="heroHoursText">يومياً: 10:00 صباحاً - 8:00 مساءً</span>
+            <span id="heroClosedText">• عطلة: الجمعة</span>
+        </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="أقسام الصالون">
+        <button type="button" class="nav-tab active" id="tabBooking" onclick="switchView('booking')">
+            <span>📅</span>
+            <span>حجز موعد</span>
+        </button>
+        <button type="button" class="nav-tab" id="tabPackages" onclick="switchView('packages')">
+            <span>✨</span>
+            <span>الباقات</span>
+        </button>
+        <button type="button" class="nav-tab" id="tabProducts" onclick="switchView('products')">
+            <span>🛍️</span>
+            <span>المنتجات</span>
+        </button>
+        <button type="button" class="nav-tab" id="tabGallery" onclick="switchView('gallery')">
+            <span>🌷</span>
+            <span>المعرض</span>
+        </button>
+    </nav>
+
+    <!-- 1. قسم حجز الموعد -->
+    <div id="viewBooking">
+        <section class="section-block">
+            <div class="block-head">
+                <div class="block-title">
+                    <span class="step-badge">1</span>
+                    <span>اختاري الخدمات</span>
+                </div>
+                <span class="block-hint">يمكنك اختيار أكثر من خدمة</span>
+            </div>
+            <div class="services-grid" id="servicesContainer"></div>
+        </section>
+
+        <section class="section-block">
+            <div class="block-head">
+                <div class="block-title">
+                    <span class="step-badge">2</span>
+                    <span>اختاري اليوم والوقت</span>
+                </div>
+                <span class="block-hint">الأوقات المغلقة غير متاحة</span>
+            </div>
+            <div class="dates-row" id="datesContainer" style="margin-bottom: 14px;"></div>
+            <div class="slots-grid" id="slotsContainer"></div>
+        </section>
+
+        <section class="section-block">
+            <div class="block-head">
+                <div class="block-title">
+                    <span class="step-badge">3</span>
+                    <span>بيانات الحجز</span>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="bookingName">الاسم الكامل *</label>
+                    <input type="text" id="bookingName" placeholder="اكتبي اسمك">
+                </div>
+                <div class="field">
+                    <label for="bookingPhone">رقم الموبايل *</label>
+                    <input type="tel" id="bookingPhone" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
+                </div>
+                <div class="field">
+                    <label for="bookingLocationType">مكان الخدمة</label>
+                    <select id="bookingLocationType">
+                        <option value="داخل صالون Mikasa">داخل صالون Mikasa</option>
+                        <option value="زيارة منزلية">زيارة منزلية</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="bookingNotes">ملاحظات إضافية (اختياري)</label>
+                    <textarea id="bookingNotes" rows="2" placeholder="أي تفاصيل تفضلين إضافتها..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="summary-card">
+            <div class="summary-line">
+                <span style="color: var(--text-muted);">الخدمات المختارة:</span>
+                <strong id="sumServices">لم يتم اختيار خدمة</strong>
+            </div>
+            <div class="summary-line">
+                <span style="color: var(--text-muted);">الموعد:</span>
+                <strong id="sumDateTime">يرجى اختيار اليوم والوقت</strong>
+            </div>
+            <div class="summary-line">
+                <span style="color: var(--text-muted);">المدة التقريبية:</span>
+                <strong id="sumDuration">0 دقيقة</strong>
+            </div>
+            <div class="summary-total-row">
+                <strong>المجموع الإجمالي:</strong>
+                <span class="total-amount" id="sumTotal">$0</span>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="action-btn btn-pink" onclick="confirmBooking()">
+                <span>🌷 تأكيد حجز الموعد</span>
+            </button>
+            <button type="button" class="action-btn btn-soft" onclick="copyBookingSummary()">
+                <span>📋 نسخ ملخص الحجز</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. قسم الباقات والعروض -->
+    <div id="viewPackages" style="display: none;">
+        <section class="section-block">
+            <div class="block-head">
+                <div class="block-title">
+                    <span>✨</span>
+                    <span>الباقات والعروض النسائية</span>
+                </div>
+                <span class="block-hint">أضيفي الباقة مباشرة إلى حجزك</span>
+            </div>
+            <div class="cards-list" id="packagesContainer"></div>
+        </section>
+    </div>
+
+    <!-- 3. قسم المنتجات -->
+    <div id="viewProducts" style="display: none;">
+        <section class="section-block">
+            <div class="block-head">
+                <div class="block-title">
+                    <span>🛍️</span>
+                    <span>منتجات العناية والجمال</span>
+                </div>
+                <span class="block-hint">اختاري منتجاتك وأرسلي الطلب</span>
+            </div>
+
+            <div class="filter-row">
+                <button type="button" class="filter-chip active" onclick="setProductFilter('all', this)">الكل</button>
+                <button type="button" class="filter-chip" onclick="setProductFilter('hair', this)">عناية بالشعر</button>
+                <button type="button" class="filter-chip" onclick="setProductFilter('skin', this)">عناية بالبشرة</button>
+                <button type="button" class="filter-chip" onclick="setProductFilter('beauty', this)">مكياج وأظافر</button>
+                <button type="button" class="filter-chip" onclick="setProductFilter('oils', this)">زيوت وسيروم</button>
+            </div>
+
+            <div class="cards-list" id="productsContainer"></div>
+        </section>
+
+        <section class="section-block">
+            <div class="block-head">
+                <div class="block-title">
+                    <span>🤍</span>
+                    <span>بيانات طلب المنتجات</span>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="orderName">الاسم الكامل *</label>
+                    <input type="text" id="orderName" placeholder="اكتبي اسمك">
+                </div>
+                <div class="field">
+                    <label for="orderPhone">رقم الموبايل *</label>
+                    <input type="tel" id="orderPhone" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
+                </div>
+                <div class="field">
+                    <label for="orderAddress">طريقة الاستلام أو العنوان (اختياري)</label>
+                    <textarea id="orderAddress" rows="2" placeholder="استلام من الصالون أو عنوان التوصيل..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="summary-card">
+            <div id="cartLines" style="font-size: 0.9rem; color: var(--text-muted);">لم تتم إضافة أي منتج بعد</div>
+            <div class="summary-total-row">
+                <strong>مجموع المنتجات:</strong>
+                <span class="total-amount" id="cartTotal">$0</span>
+            </div>
+        </div>
+
+        <button type="button" class="action-btn btn-pink" onclick="submitOrder()">
+            <span>🛍️ تأكيد طلب المنتجات</span>
+        </button>
+    </div>
+
+    <!-- 4. قسم المعرض -->
+    <div id="viewGallery" style="display: none;">
+        <section class="section-block">
+            <div class="block-head">
+                <div class="block-title">
+                    <span>🌷</span>
+                    <span>معرض إطلالات Mikasa</span>
+                </div>
+                <span class="block-hint">تسريحات، عناية، ومكياج</span>
+            </div>
+            <div class="gallery-grid" id="galleryContainer"></div>
+        </section>
+    </div>
+
+    <footer>
+        <span id="footerName">Mikasa</span> © — جميع الحقوق محفوظة
+    </footer>
+</div>
+
+<div class="bottom-bar">
+    <div class="bottom-bar-inner">
+        <button type="button" class="pill-btn" onclick="switchView('booking')">
+            <span>🌸</span>
+            <span>الرئيسية وحجز المواعيد</span>
+        </button>
+    </div>
+</div>
+
+<!-- نافذة كلمة مرور الإدارة -->
+<div class="modal-bg" id="authModal">
+    <div class="modal-card" style="max-width: 370px;">
+        <div class="modal-head">
+            <span class="modal-title">دخول إدارة Mikasa</span>
+            <button type="button" class="x-btn" onclick="closeAuthModal()">✕</button>
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+            <label for="adminPassInput">كلمة المرور</label>
+            <input type="password" id="adminPassInput" placeholder="••••••••" onkeyup="if(event.key==='Enter') checkAdminPass()">
+        </div>
+        <button type="button" class="action-btn btn-pink" onclick="checkAdminPass()">دخول</button>
+    </div>
+</div>
+
+<!-- نافذة لوحة الإدارة -->
+<div class="modal-bg" id="adminModal">
+    <div class="modal-card">
+        <div class="modal-head">
+            <span class="modal-title">لوحة تحكم صالون Mikasa</span>
+            <button type="button" class="x-btn" onclick="closeAdminModal()">✕</button>
+        </div>
+
+        <div class="admin-nav">
+            <button type="button" class="admin-tab-btn active" id="aTabGeneral" onclick="switchAdminSection('general')">أوقات وخدمات</button>
+            <button type="button" class="admin-tab-btn" id="aTabCatalog" onclick="switchAdminSection('catalog')">منتجات وباقات</button>
+            <button type="button" class="admin-tab-btn" id="aTabRecords" onclick="switchAdminSection('records')">حجوزات وطلبات</button>
+        </div>
+
+        <!-- تبويب الأوقات والخدمات -->
+        <div id="adminSecGeneral">
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:10px; color:var(--pink-deep);">معلومات الصالون وأوقات العمل</strong>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="cfgShopName">اسم الصالون</label>
+                        <input type="text" id="cfgShopName">
+                    </div>
+                    <div class="field">
+                        <label for="cfgShopSub">الوصف المختصر</label>
+                        <input type="text" id="cfgShopSub">
+                    </div>
+                    <div class="field">
+                        <label for="cfgHoursText">نص أوقات العمل</label>
+                        <input type="text" id="cfgHoursText">
+                    </div>
+                    <div class="field">
+                        <label for="cfgClosedDay">يوم العطلة الأسبوعية</label>
+                        <select id="cfgClosedDay" onchange="renderDates()">
+                            <option value="none">لا يوجد يوم عطلة</option>
+                            <option value="0">الأحد</option>
+                            <option value="1">الإثنين</option>
+                            <option value="2">الثلاثاء</option>
+                            <option value="3">الأربعاء</option>
+                            <option value="4">الخميس</option>
+                            <option value="5">الجمعة</option>
+                            <option value="6">السبت</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="cfgWhatsapp">رقم واتساب الصالون</label>
+                        <input type="text" id="cfgWhatsapp" dir="ltr">
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">قفل / فتح ساعات محددة</strong>
+                <div class="field">
+                    <label for="adminSlotDate">اختاري اليوم</label>
+                    <select id="adminSlotDate" onchange="renderAdminBlockedSlots()"></select>
+                </div>
+                <div class="slots-admin" id="adminBlockedSlotsGrid"></div>
+            </div>
+
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">الخدمات والأسعار ($) والمدة (دقيقة)</strong>
+                <div id="adminServicesRows"></div>
+                <button type="button" class="action-btn btn-soft" style="padding: 9px; margin-top: 6px;" onclick="addServiceRow()">+ إضافة خدمة</button>
+            </div>
+
+            <button type="button" class="action-btn btn-pink" onclick="saveGeneralSettings()">💾 حفظ إعدادات الصالون والخدمات</button>
+        </div>
+
+        <!-- تبويب المنتجات والباقات والمعرض -->
+        <div id="adminSecCatalog" style="display: none;">
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">إضافة / تعديل منتج</strong>
+                <input type="hidden" id="editProdId">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="prodCatSelect">القسم</label>
+                        <select id="prodCatSelect">
+                            <option value="hair">عناية بالشعر</option>
+                            <option value="skin">عناية بالبشرة</option>
+                            <option value="beauty">مكياج وأظافر</option>
+                            <option value="oils">زيوت وسيروم</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="prodNameField">اسم المنتج</label>
+                        <input type="text" id="prodNameField" placeholder="مثال: سيروم للشعر">
+                    </div>
+                    <div class="field">
+                        <label for="prodDescField">وصف المنتج</label>
+                        <input type="text" id="prodDescField" placeholder="شرح مختصر عن المنتج">
+                    </div>
+                    <div class="field">
+                        <label for="prodPriceField">السعر ($)</label>
+                        <input type="number" step="0.01" id="prodPriceField" placeholder="15">
+                    </div>
+                    <div class="field">
+                        <label for="prodImgFile">صورة المنتج (اختياري)</label>
+                        <input type="file" id="prodImgFile" accept="image/*" onchange="readImageFile(event, 'prod')">
+                        <input type="text" id="prodImgUrl" placeholder="أو رابط صورة مباشر" style="margin-top: 6px;">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                    <button type="button" class="action-btn btn-pink" style="padding: 10px;" onclick="saveProductEntry()">حفظ المنتج</button>
+                    <button type="button" class="action-btn btn-soft" id="cancelProdEditBtn" style="padding: 10px; display: none;" onclick="resetProdForm()">إلغاء</button>
+                </div>
+                <div id="adminProdList" style="margin-top: 12px;"></div>
+            </div>
+
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">إضافة باقة أو عرض</strong>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="pkgTitleField">اسم الباقة</label>
+                        <input type="text" id="pkgTitleField" placeholder="مثال: باقة العروس أو العناية الكاملة">
+                    </div>
+                    <div class="field">
+                        <label for="pkgDescField">تفاصيل الباقة</label>
+                        <input type="text" id="pkgDescField" placeholder="ماذا تتضمن الباقة">
+                    </div>
+                    <div class="field">
+                        <label for="pkgPriceField">السعر ($)</label>
+                        <input type="number" step="0.01" id="pkgPriceField" placeholder="45">
+                    </div>
+                </div>
+                <button type="button" class="action-btn btn-pink" style="padding: 10px; margin-top: 10px;" onclick="addPackageEntry()">+ إضافة باقة</button>
+                <div id="adminPkgList" style="margin-top: 12px;"></div>
+            </div>
+
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">إضافة صورة إلى المعرض</strong>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="galCaptionField">عنوان الصورة</label>
+                        <input type="text" id="galCaptionField" placeholder="مثال: تسريحة ناعمة">
+                    </div>
+                    <div class="field">
+                        <label for="galImgFile">اختيار صورة</label>
+                        <input type="file" id="galImgFile" accept="image/*" onchange="readImageFile(event, 'gal')">
+                        <input type="text" id="galImgUrl" placeholder="أو رابط صورة مباشر" style="margin-top: 6px;">
+                    </div>
+                </div>
+                <button type="button" class="action-btn btn-pink" style="padding: 10px; margin-top: 10px;" onclick="addGalleryEntry()">+ إضافة للمعرض</button>
+                <div id="adminGalList" style="margin-top: 12px;"></div>
+            </div>
+        </div>
+
+        <!-- تبويب الحجوزات والطلبات -->
+        <div id="adminSecRecords" style="display: none;">
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">الحجوزات المسجلة</strong>
+                <div id="adminBookingsList"></div>
+            </div>
+            <div class="admin-box">
+                <strong style="display:block; margin-bottom:8px; color:var(--pink-deep);">طلبات المنتجات المسجلة</strong>
+                <div id="adminOrdersList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة بطاقة التأكيد -->
+<div class="modal-bg" id="ticketModal">
+    <div class="modal-card" style="max-width: 420px;">
+        <div class="modal-head">
+            <span class="modal-title" id="ticketModalTitle">تأكيد الحجز</span>
+            <button type="button" class="x-btn" onclick="closeTicketModal()">✕</button>
+        </div>
+        <div class="summary-card" style="margin-bottom: 14px;" id="ticketBodyBox"></div>
+        <div class="btn-row">
+            <button type="button" class="action-btn btn-wa" onclick="sendTicketWhatsapp()">💬 إرسال عبر واتساب</button>
+            <button type="button" class="action-btn btn-soft" onclick="copyTicketText()">📋 نسخ التفاصيل</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-msg" id="toastBox"></div>
+
+<script>
+    const STORAGE_KEY = "mikasa_salon_data_v1";
+    const ADMIN_PASS = "mikasa123";
+
+    const TIME_SLOTS = [
+        "10:00 ص", "10:30 ص", "11:00 ص", "11:30 ص",
+        "12:00 م", "12:30 م", "01:00 م", "01:30 م",
+        "02:00 م", "02:30 م", "03:00 م", "03:30 م",
+        "04:00 م", "04:30 م", "05:00 م", "05:30 م",
+        "06:00 م", "06:30 م", "07:00 م", "07:30 م"
+    ];
+
+    const CAT_NAMES = {
+        hair: "عناية بالشعر",
+        skin: "عناية بالبشرة",
+        beauty: "مكياج وأظافر",
+        oils: "زيوت وسيروم"
+    };
+
+    const DEFAULT_DATA = {
+        shopName: "Mikasa",
+        shopSub: "صالون نسائي للعناية والجمال ▪︎ أناقة ناعمة ومواعيد مريحة",
+        hoursText: "يومياً: 10:00 صباحاً - 8:00 مساءً",
+        closedDay: "5", // الجمعة
+        whatsapp: "963947374842",
+        blockedSlots: {},
+        services: [
+            { id: "sv1", name: "تسريح وتصفيف شعر", desc: "تصفيف ناعم أو مموج حسب الرغبة", price: 20, duration: 40 },
+            { id: "sv2", name: "صبغة شعر وعناية", desc: "لون متناسق مع جلسة تغذية", price: 45, duration: 90 },
+            { id: "sv3", name: "مكياج سهرة / ناعم", desc: "إطلالة متكاملة تدوم طويلاً", price: 35, duration: 60 },
+            { id: "sv4", name: "عناية بالبشرة والأظافر", desc: "تنظيف وترطيب مع مانيكير", price: 25, duration: 50 }
+        ],
+        packages: [
+            { id: "pk1", title: "باقة الإطلالة الكاملة", desc: "تسريح شعر + مكياج ناعم + عناية بالأظافر", price: 65, duration: 120 },
+            { id: "pk2", title: "باقة الاسترخاء والجمال", desc: "جلسة عناية بالبشرة + ماسك للشعر + سيشوار", price: 50, duration: 95 }
+        ],
+        products: [
+            { id: "pr1", cat: "oils", name: "سيروم لمعان ونعومة الشعر", desc: "يقلل الهيشان ويمنح لمسة حريرية", price: 18, img: "" },
+            { id: "pr2", cat: "skin", name: "كريم ترطيب يومي للبشرة", desc: "ترطيب عميق بملمس خفيف مناسب للجميع", price: 22, img: "" }
+        ],
+        gallery: [],
+        bookings: [],
+        orders: []
+    };
+
+    let state = loadState();
+    let selectedServices = [];
+    let selectedDay = null;
+    let selectedSlot = null;
+    let productFilter = "all";
+    let cart = {};
+    let tempProdImg = "";
+    let tempGalImg = "";
+    let lastTicketMessage = "";
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return structuredClone(DEFAULT_DATA);
+            return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+        } catch (e) {
+            return structuredClone(DEFAULT_DATA);
+        }
+    }
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function esc(str = "") {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+    function formatMoney(val) {
+        const num = Number(val) || 0;
+        return `$${Number.isInteger(num) ? num : num.toFixed(2)}`;
+    }
+
+    function isoDate(d = new Date()) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+    }
+
+    function getDaysList() {
+        const daysAr = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const monthsAr = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        const closedNum = state.closedDay === "none" ? -1 : Number(state.closedDay);
+        const list = [];
+        for (let i = 0; i < 14; i++) {
+            const d = new Date();
+            d.setDate(d.getDate() + i);
+            const dow = d.getDay();
+            list.push({
+                iso: isoDate(d),
+                dayName: daysAr[dow],
+                dayNum: d.getDate(),
+                monthName: monthsAr[d.getMonth()],
+                isToday: i === 0,
+                closed: dow === closedNum,
+                label: `${daysAr[dow]} ${d.getDate()} ${monthsAr[d.getMonth()]}`
+            });
+        }
+        return list;
+    }
+
+    function renderHeader() {
+        document.title = `${state.shopName} | صالون نسائي وجمال`;
+        document.getElementById("heroShopName").textContent = state.shopName;
+        document.getElementById("heroShopSub").textContent = state.shopSub;
+        document.getElementById("heroHoursText").textContent = state.hoursText;
+        document.getElementById("footerName").textContent = state.shopName;
+
+        const daysAr = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const closedEl = document.getElementById("heroClosedText");
+        if (state.closedDay === "none") {
+            closedEl.textContent = "• مفتوح طوال الأسبوع";
+        } else {
+            closedEl.textContent = `• عطلة: ${daysAr[Number(state.closedDay)] || ""}`;
+        }
+    }
+
+    function switchView(view) {
+        const map = {
+            booking: "viewBooking",
+            packages: "viewPackages",
+            products: "viewProducts",
+            gallery: "viewGallery"
+        };
+        const tabMap = {
+            booking: "tabBooking",
+            packages: "tabPackages",
+            products: "tabProducts",
+            gallery: "tabGallery"
+        };
+        Object.values(map).forEach(id => {
+            document.getElementById(id).style.display = "none";
+        });
+        Object.values(tabMap).forEach(id => {
+            document.getElementById(id).classList.remove("active");
+        });
+        document.getElementById(map[view]).style.display = "block";
+        document.getElementById(tabMap[view]).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderServices() {
+        const box = document.getElementById("servicesContainer");
+        if (!state.services.length) {
+            box.innerHTML = `<p class="block-hint" style="text-align:center; padding:12px;">لا توجد خدمات مضافة حالياً. يمكنك إضافتها من إدارة الصالون.</p>`;
+            return;
+        }
+        box.innerHTML = state.services.map(sv => {
+            const active = selectedServices.includes(sv.id);
+            return `
+                <div class="service-item ${active ? "selected" : ""}" onclick="toggleService('${sv.id}')">
+                    <div class="service-main">
+                        <div class="check-box">${active ? "✓" : ""}</div>
+                        <div>
+                            <div class="service-title">${esc(sv.name)}</div>
+                            ${sv.desc ? `<div class="service-desc">${esc(sv.desc)}</div>` : ""}
+                        </div>
+                    </div>
+                    <div class="service-meta">
+                        <div class="price-tag">${formatMoney(sv.price)}</div>
+                        <div class="duration-tag">${Number(sv.duration) || 30} د</div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function toggleService(id) {
+        selectedServices = selectedServices.includes(id)
+            ? selectedServices.filter(x => x !== id)
+            : [...selectedServices, id];
+        renderServices();
+        updateBookingSummary();
+    }
+
+    function renderDates() {
+        const box = document.getElementById("datesContainer");
+        const days = getDaysList();
+        const currentStillValid = selectedDay && !days.find(d => d.iso === selectedDay.iso)?.closed;
+        if (!currentStillValid) {
+            const firstOpen = days.find(d => !d.closed) || days[0];
+            selectedDay = { iso: firstOpen.iso, label: firstOpen.label };
+            selectedSlot = null;
+        }
+        box.innerHTML = days.map(d => {
+            const isSel = selectedDay && selectedDay.iso === d.iso;
+            return `
+                <div class="day-chip ${isSel ? "active" : ""} ${d.closed ? "closed" : ""}" onclick="pickDay('${d.iso}', '${esc(d.label)}', ${d.closed})">
+                    <div class="day-name">${d.isToday ? "اليوم" : d.dayName}</div>
+                    <div class="day-num">${d.dayNum}</div>
+                    <div class="day-month">${d.closed ? "عطلة" : d.monthName}</div>
+                </div>
+            `;
+        }).join("");
+        renderSlots();
+        updateBookingSummary();
+    }
+
+    function pickDay(iso, label, closed) {
+        if (closed) {
+            toast("هذا اليوم عطلة للصالون");
+            return;
+        }
+        selectedDay = { iso, label };
+        selectedSlot = null;
+        renderDates();
+    }
+
+    function renderSlots() {
+        const grid = document.getElementById("slotsContainer");
+        const dayIso = selectedDay?.iso || "";
+        const booked = state.bookings
+            .filter(b => b.dateIso === dayIso && b.status !== "cancelled")
+            .map(b => b.slot);
+        const locked = state.blockedSlots[dayIso] || [];
+
+        grid.innerHTML = TIME_SLOTS.map(slot => {
+            const isUnavailable = booked.includes(slot) || locked.includes(slot);
+            if (isUnavailable && selectedSlot === slot) selectedSlot = null;
+            const isActive = selectedSlot === slot;
+            return `
+                <button type="button"
+                    class="slot-btn ${isUnavailable ? "locked" : ""} ${isActive ? "active" : ""}"
+                    ${isUnavailable ? "disabled" : `onclick="pickSlot('${slot}')"`}>
+                    ${slot}
+                </button>
+            `;
+        }).join("");
+        updateBookingSummary();
+    }
+
+    function pickSlot(slot) {
+        selectedSlot = slot;
+        renderSlots();
+    }
+
+    function getSelectedBookingItems() {
+        const fromServices = state.services
+            .filter(s => selectedServices.includes(s.id))
+            .map(s => ({ title: s.name, price: Number(s.price) || 0, duration: Number(s.duration) || 30 }));
+        const fromPackages = state.packages
+            .filter(p => selectedServices.includes("pkg_" + p.id))
+            .map(p => ({ title: `باقة: ${p.title}`, price: Number(p.price) || 0, duration: Number(p.duration) || 60 }));
+        return [...fromServices, ...fromPackages];
+    }
+
+    function updateBookingSummary() {
+        const items = getSelectedBookingItems();
+        const total = items.reduce((acc, x) => acc + x.price, 0);
+        const mins = items.reduce((acc, x) => acc + x.duration, 0);
+        document.getElementById("sumServices").textContent = items.length ? items.map(x => x.title).join(" + ") : "لم يتم اختيار خدمة";
+        document.getElementById("sumDateTime").textContent = (selectedDay && selectedSlot) ? `${selectedDay.label} • ${selectedSlot}` : "يرجى اختيار اليوم والوقت";
+        document.getElementById("sumDuration").textContent = `${mins} دقيقة`;
+        document.getElementById("sumTotal").textContent = formatMoney(total);
+    }
+
+    function buildBookingText() {
+        const items = getSelectedBookingItems();
+        const name = document.getElementById("bookingName").value.trim();
+        const phone = document.getElementById("bookingPhone").value.trim();
+        const loc = document.getElementById("bookingLocationType").value;
+        const notes = document.getElementById("bookingNotes").value.trim();
+        const total = items.reduce((acc, x) => acc + x.price, 0);
+
+        let lines = [
+            `حجز موعد في صالون ${state.shopName}`,
+            `الاسم: ${name}`,
+            `الموبايل: ${phone}`,
+            `اليوم: ${selectedDay?.label || ""}`,
+            `الوقت: ${selectedSlot || ""}`,
+            `المكان: ${loc}`,
+            `الخدمات: ${items.map(x => x.title).join(" + ")}`,
+            `المجموع: ${formatMoney(total)}`
+        ];
+        if (notes) lines.push(`ملاحظات: ${notes}`);
+        return lines.join("\n");
+    }
+
+    function confirmBooking() {
+        const items = getSelectedBookingItems();
+        const name = document.getElementById("bookingName").value.trim();
+        const phone = document.getElementById("bookingPhone").value.trim();
+        const loc = document.getElementById("bookingLocationType").value;
+        const notes = document.getElementById("bookingNotes").value.trim();
+
+        if (!items.length) return toast("اختاري خدمة أو باقة واحدة على الأقل");
+        if (!selectedDay || !selectedSlot) return toast("اختاري اليوم والوقت المناسب");
+        if (!name || !phone) return toast("أدخلي الاسم ورقم الموبايل");
+
+        const total = items.reduce((acc, x) => acc + x.price, 0);
+        state.bookings.unshift({
+            id: "bk_" + Date.now(),
+            name,
+            phone,
+            loc,
+            notes,
+            dateIso: selectedDay.iso,
+            dateLabel: selectedDay.label,
+            slot: selectedSlot,
+            services: items.map(x => x.title),
+            total,
+            status: "pending"
+        });
+        saveState();
+
+        lastTicketMessage = buildBookingText();
+        document.getElementById("ticketModalTitle").textContent = "تأكيد حجز الموعد";
+        document.getElementById("ticketBodyBox").innerHTML = `
+            <div class="summary-line"><span>الصالون:</span><strong>${esc(state.shopName)}</strong></div>
+            <div class="summary-line"><span>الاسم:</span><strong>${esc(name)}</strong></div>
+            <div class="summary-line"><span>الموعد:</span><strong>${esc(selectedDay.label)} • ${esc(selectedSlot)}</strong></div>
+            <div class="summary-line"><span>المكان:</span><strong>${esc(loc)}</strong></div>
+            <div class="summary-line"><span>الخدمات:</span><strong>${esc(items.map(x => x.title).join(" + "))}</strong></div>
+            <div class="summary-total-row"><strong>المجموع:</strong><span class="total-amount">${formatMoney(total)}</span></div>
+        `;
+        document.getElementById("ticketModal").classList.add("open");
+
+        document.getElementById("bookingName").value = "";
+        document.getElementById("bookingPhone").value = "";
+        document.getElementById("bookingNotes").value = "";
+        selectedSlot = null;
+        renderSlots();
+        renderAdminRecords();
+    }
+
+    function copyBookingSummary() {
+        const items = getSelectedBookingItems();
+        if (!items.length || !selectedDay || !selectedSlot) return toast("اختاري الخدمة واليوم والوقت أولاً");
+        navigator.clipboard.writeText(buildBookingText()).then(() => toast("تم نسخ ملخص الحجز"));
+    }
+
+    function renderPackages() {
+        const box = document.getElementById("packagesContainer");
+        if (!state.packages.length) {
+            box.innerHTML = `<p class="block-hint" style="text-align:center; padding:12px;">لا توجد باقات حالياً.</p>`;
+            return;
+        }
+        box.innerHTML = state.packages.map(pk => {
+            const key = "pkg_" + pk.id;
+            const added = selectedServices.includes(key);
+            return `
+                <div class="item-card">
+                    <div class="item-body">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                            <div>
+                                <div class="item-name">${esc(pk.title)}</div>
+                                <div class="item-desc">${esc(pk.desc || "")}</div>
+                            </div>
+                            <span class="price-tag">${formatMoney(pk.price)}</span>
+                        </div>
+                        <button type="button" class="action-btn ${added ? "btn-soft" : "btn-pink"}" style="padding:10px; font-size:0.88rem;" onclick="togglePackageInBooking('${key}')">
+                            ${added ? "✓ مضافة للحجز (إلغاء الإضافة)" : "+ إضافة الباقة إلى الحجز"}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function togglePackageInBooking(key) {
+        selectedServices = selectedServices.includes(key)
+            ? selectedServices.filter(x => x !== key)
+            : [...selectedServices, key];
+        renderPackages();
+        updateBookingSummary();
+        toast("تم تحديث قائمة الحجز");
+    }
+
+    function setProductFilter(cat, btn) {
+        productFilter = cat;
+        document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const box = document.getElementById("productsContainer");
+        const list = state.products.filter(p => productFilter === "all" || p.cat === productFilter);
+        if (!list.length) {
+            box.innerHTML = `<p class="block-hint" style="text-align:center; padding:12px;">لا توجد منتجات في هذا القسم.</p>`;
+            return;
+        }
+        box.innerHTML = list.map(p => {
+            const qty = cart[p.id] || 0;
+            const media = p.img
+                ? `<img src="${esc(p.img)}" alt="${esc(p.name)}">`
+                : `<span style="font-size:2rem; color:var(--pink-deep);">🌸</span>`;
+            const ctrl = qty > 0
+                ? `<div class="qty-bar">
+                        <button type="button" class="qty-btn" onclick="changeQty('${p.id}', -1)">−</button>
+                        <strong>${qty}</strong>
+                        <button type="button" class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
+                   </div>`
+                : `<button type="button" class="action-btn btn-soft" style="padding:9px; font-size:0.88rem;" onclick="changeQty('${p.id}', 1)">+ إضافة للطلب</button>`;
+            return `
+                <div class="item-card">
+                    <div class="item-media">
+                        ${media}
+                        <span class="cat-pill-badge">${CAT_NAMES[p.cat] || "منتج"}</span>
+                    </div>
+                    <div class="item-body">
+                        <div class="item-name">${esc(p.name)}</div>
+                        ${p.desc ? `<div class="item-desc">${esc(p.desc)}</div>` : ""}
+                        <div class="price-tag" style="margin-bottom:10px;">${formatMoney(p.price)}</div>
+                        ${ctrl}
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function changeQty(id, delta) {
+        const next = (cart[id] || 0) + delta;
+        if (next <= 0) delete cart[id];
+        else cart[id] = next;
+        renderProducts();
+        renderCartSummary();
+    }
+
+    function getCartItems() {
+        return Object.entries(cart)
+            .map(([id, qty]) => {
+                const prod = state.products.find(p => p.id === id);
+                return prod ? { prod, qty } : null;
+            })
+            .filter(Boolean);
+    }
+
+    function renderCartSummary() {
+        const linesBox = document.getElementById("cartLines");
+        const totalEl = document.getElementById("cartTotal");
+        const items = getCartItems();
+        if (!items.length) {
+            linesBox.textContent = "لم تتم إضافة أي منتج بعد";
+            totalEl.textContent = formatMoney(0);
+            return;
+        }
+        let total = 0;
+        linesBox.innerHTML = items.map(({ prod, qty }) => {
+            const sub = (Number(prod.price) || 0) * qty;
+            total += sub;
+            return `<div class="summary-line"><span>${esc(prod.name)} × ${qty}</span><strong>${formatMoney(sub)}</strong></div>`;
+        }).join("");
+        totalEl.textContent = formatMoney(total);
+    }
+
+    function submitOrder() {
+        const items = getCartItems();
+        const name = document.getElementById("orderName").value.trim();
+        const phone = document.getElementById("orderPhone").value.trim();
+        const addr = document.getElementById("orderAddress").value.trim();
+        if (!items.length) return toast("أضيفي منتجاً واحداً على الأقل");
+        if (!name || !phone) return toast("أدخلي الاسم ورقم الموبايل");
+
+        let total = 0;
+        const summaryList = items.map(({ prod, qty }) => {
+            const sub = (Number(prod.price) || 0) * qty;
+            total += sub;
+            return `${prod.name} × ${qty} (${formatMoney(sub)})`;
+        });
+
+        state.orders.unshift({
+            id: "or_" + Date.now(),
+            name,
+            phone,
+            addr,
+            items: summaryList,
+            total,
+            status: "pending"
+        });
+        saveState();
+
+        const msgParts = [
+            `طلب منتجات من صالون ${state.shopName}`,
+            `الاسم: ${name}`,
+            `الموبايل: ${phone}`,
+            `المنتجات: ${summaryList.join(" ، ")}`,
+            `المجموع: ${formatMoney(total)}`
+        ];
+        if (addr) msgParts.push(`العنوان / ملاحظات: ${addr}`);
+        lastTicketMessage = msgParts.join("\n");
+
+        document.getElementById("ticketModalTitle").textContent = "تأكيد طلب المنتجات";
+        document.getElementById("ticketBodyBox").innerHTML = `
+            <div class="summary-line"><span>الصالون:</span><strong>${esc(state.shopName)}</strong></div>
+            <div class="summary-line"><span>الاسم:</span><strong>${esc(name)}</strong></div>
+            <div class="summary-line"><span>المنتجات:</span><strong>${esc(summaryList.join(" ، "))}</strong></div>
+            <div class="summary-total-row"><strong>المجموع:</strong><span class="total-amount">${formatMoney(total)}</span></div>
+        `;
+        document.getElementById("ticketModal").classList.add("open");
+
+        cart = {};
+        document.getElementById("orderName").value = "";
+        document.getElementById("orderPhone").value = "";
+        document.getElementById("orderAddress").value = "";
+        renderProducts();
+        renderCartSummary();
+        renderAdminRecords();
+    }
+
+    function renderGallery() {
+        const box = document.getElementById("galleryContainer");
+        if (!state.gallery.length) {
+            box.innerHTML = `<p class="block-hint" style="grid-column: 1 / -1; text-align:center; padding:12px;">لا توجد صور في المعرض بعد. يمكنك إضافتها من لوحة الإدارة.</p>`;
+            return;
+        }
+        box.innerHTML = state.gallery.map(g => `
+            <div class="gallery-card">
+                <img src="${esc(g.img)}" alt="${esc(g.caption || "إطلالة")}">
+                ${g.caption ? `<div class="gallery-caption">${esc(g.caption)}</div>` : ""}
+            </div>
+        `).join("");
+    }
+
+    function closeTicketModal() {
+        document.getElementById("ticketModal").classList.remove("open");
+    }
+
+    function sendTicketWhatsapp() {
+        const num = (state.whatsapp || "963947374842").replace(/\D/g, "");
+        window.open(`https://wa.me/${num}?text=${encodeURIComponent(lastTicketMessage)}`, "_blank");
+    }
+
+    function copyTicketText() {
+        navigator.clipboard.writeText(lastTicketMessage).then(() => toast("تم نسخ التفاصيل"));
+    }
+
+    /* الإدارة */
+    function openAdminAuth() {
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("authModal").classList.add("open");
+        setTimeout(() => document.getElementById("adminPassInput").focus(), 80);
+    }
+
+    function closeAuthModal() {
+        document.getElementById("authModal").classList.remove("open");
+    }
+
+    function checkAdminPass() {
+        if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
+            closeAuthModal();
+            openAdminPanel();
+        } else {
+            toast("كلمة المرور غير صحيحة");
+        }
+    }
+
+    function openAdminPanel() {
+        document.getElementById("cfgShopName").value = state.shopName;
+        document.getElementById("cfgShopSub").value = state.shopSub;
+        document.getElementById("cfgHoursText").value = state.hoursText;
+        document.getElementById("cfgClosedDay").value = state.closedDay;
+        document.getElementById("cfgWhatsapp").value = state.whatsapp;
+
+        const sel = document.getElementById("adminSlotDate");
+        sel.innerHTML = getDaysList().map(d => `<option value="${d.iso}">${d.label}</option>`).join("");
+        renderAdminBlockedSlots();
+        renderAdminServices();
+        renderAdminProducts();
+        renderAdminPackages();
+        renderAdminGallery();
+        renderAdminRecords();
+        switchAdminSection("general");
+        document.getElementById("adminModal").classList.add("open");
+    }
+
+    function closeAdminModal() {
+        document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function switchAdminSection(sec) {
+        document.getElementById("adminSecGeneral").style.display = sec === "general" ? "block" : "none";
+        document.getElementById("adminSecCatalog").style.display = sec === "catalog" ? "block" : "none";
+        document.getElementById("adminSecRecords").style.display = sec === "records" ? "block" : "none";
+        document.getElementById("aTabGeneral").classList.toggle("active", sec === "general");
+        document.getElementById("aTabCatalog").classList.toggle("active", sec === "catalog");
+        document.getElementById("aTabRecords").classList.toggle("active", sec === "records");
+    }
+
+    function renderAdminBlockedSlots() {
+        const dayIso = document.getElementById("adminSlotDate").value;
+        const locked = state.blockedSlots[dayIso] || [];
+        document.getElementById("adminBlockedSlotsGrid").innerHTML = TIME_SLOTS.map(slot => `
+            <button type="button" class="slot-admin-btn ${locked.includes(slot) ? "blocked" : ""}" onclick="toggleLockSlot('${dayIso}', '${slot}')">
+                ${slot}
+            </button>
+        `).join("");
+    }
+
+    function toggleLockSlot(dayIso, slot) {
+        if (!state.blockedSlots[dayIso]) state.blockedSlots[dayIso] = [];
+        const arr = state.blockedSlots[dayIso];
+        state.blockedSlots[dayIso] = arr.includes(slot) ? arr.filter(x => x !== slot) : [...arr, slot];
+        saveState();
+        renderAdminBlockedSlots();
+        renderSlots();
+        toast("تم تحديث حالة الوقت");
+    }
+
+    function renderAdminServices() {
+        const box = document.getElementById("adminServicesRows");
+        box.innerHTML = state.services.map((sv, i) => `
+            <div class="row-edit">
+                <input type="text" value="${esc(sv.name)}" data-i="${i}" data-f="name" placeholder="اسم الخدمة">
+                <input type="number" step="0.01" value="${sv.price}" data-i="${i}" data-f="price" placeholder="$">
+                <input type="number" value="${sv.duration}" data-i="${i}" data-f="duration" placeholder="دقيقة">
+                <button type="button" class="mini-btn mini-del" onclick="deleteServiceRow(${i})">✕</button>
+            </div>
+        `).join("");
+    }
+
+    function addServiceRow() {
+        state.services.push({ id: "sv_" + Date.now(), name: "خدمة جديدة", desc: "", price: 15, duration: 30 });
+        renderAdminServices();
+    }
+
+    function deleteServiceRow(i) {
+        state.services.splice(i, 1);
+        renderAdminServices();
+    }
+
+    function saveGeneralSettings() {
+        document.querySelectorAll("#adminServicesRows input").forEach(inp => {
+            const idx = Number(inp.dataset.i);
+            const field = inp.dataset.f;
+            if (state.services[idx]) {
+                state.services[idx][field] = field === "name" ? inp.value.trim() : Number(inp.value) || 0;
+            }
+        });
+        state.shopName = document.getElementById("cfgShopName").value.trim() || "Mikasa";
+        state.shopSub = document.getElementById("cfgShopSub").value.trim();
+        state.hoursText = document.getElementById("cfgHoursText").value.trim();
+        state.closedDay = document.getElementById("cfgClosedDay").value;
+        state.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "963947374842";
+        saveState();
+        renderHeader();
+        renderServices();
+        renderDates();
+        toast("تم حفظ الإعدادات والخدمات");
+    }
+
+    function readImageFile(ev, target) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const scale = Math.min(1, 640 / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                if (target === "prod") tempProdImg = dataUrl;
+                else tempGalImg = dataUrl;
+                toast("تم تجهيز الصورة");
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function saveProductEntry() {
+        const id = document.getElementById("editProdId").value;
+        const cat = document.getElementById("prodCatSelect").value;
+        const name = document.getElementById("prodNameField").value.trim();
+        const desc = document.getElementById("prodDescField").value.trim();
+        const price = Number(document.getElementById("prodPriceField").value) || 0;
+        const url = document.getElementById("prodImgUrl").value.trim();
+        if (!name || price <= 0) return toast("أدخلي اسم المنتج وسعره");
+
+        const img = tempProdImg || url;
+        if (id) {
+            state.products = state.products.map(p => p.id === id ? { ...p, cat, name, desc, price, img: img || p.img || "" } : p);
+        } else {
+            state.products.push({ id: "pr_" + Date.now(), cat, name, desc, price, img });
+        }
+        saveState();
+        resetProdForm();
+        renderProducts();
+        renderAdminProducts();
+        toast("تم حفظ المنتج");
+    }
+
+    function editProdEntry(id) {
+        const p = state.products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById("editProdId").value = p.id;
+        document.getElementById("prodCatSelect").value = p.cat;
+        document.getElementById("prodNameField").value = p.name;
+        document.getElementById("prodDescField").value = p.desc || "";
+        document.getElementById("prodPriceField").value = p.price;
+        document.getElementById("prodImgUrl").value = p.img && p.img.startsWith("http") ? p.img : "";
+        tempProdImg = "";
+        document.getElementById("cancelProdEditBtn").style.display = "inline-flex";
+    }
+
+    function resetProdForm() {
+        document.getElementById("editProdId").value = "";
+        document.getElementById("prodNameField").value = "";
+        document.getElementById("prodDescField").value = "";
+        document.getElementById("prodPriceField").value = "";
+        document.getElementById("prodImgFile").value = "";
+        document.getElementById("prodImgUrl").value = "";
+        tempProdImg = "";
+        document.getElementById("cancelProdEditBtn").style.display = "none";
+    }
+
+    function deleteProdEntry(id) {
+        state.products = state.products.filter(x => x.id !== id);
+        delete cart[id];
+        saveState();
+        renderProducts();
+        renderCartSummary();
+        renderAdminProducts();
+        toast("تم حذف المنتج");
+    }
+
+    function renderAdminProducts() {
+        document.getElementById("adminProdList").innerHTML = state.products.map(p => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">
+                <div><strong>${esc(p.name)}</strong> <span style="color:var(--pink-deep); font-weight:700;">(${formatMoney(p.price)})</span></div>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="mini-btn mini-edit" onclick="editProdEntry('${p.id}')">تعديل</button>
+                    <button type="button" class="mini-btn mini-del" onclick="deleteProdEntry('${p.id}')">حذف</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function addPackageEntry() {
+        const title = document.getElementById("pkgTitleField").value.trim();
+        const desc = document.getElementById("pkgDescField").value.trim();
+        const price = Number(document.getElementById("pkgPriceField").value) || 0;
+        if (!title || price <= 0) return toast("أدخلي اسم الباقة وسعرها");
+        state.packages.push({ id: "pk_" + Date.now(), title, desc, price, duration: 75 });
+        saveState();
+        document.getElementById("pkgTitleField").value = "";
+        document.getElementById("pkgDescField").value = "";
+        document.getElementById("pkgPriceField").value = "";
+        renderPackages();
+        renderAdminPackages();
+        toast("تمت إضافة الباقة");
+    }
+
+    function deletePackageEntry(id) {
+        state.packages = state.packages.filter(x => x.id !== id);
+        selectedServices = selectedServices.filter(x => x !== "pkg_" + id);
+        saveState();
+        renderPackages();
+        updateBookingSummary();
+        renderAdminPackages();
+        toast("تم حذف الباقة");
+    }
+
+    function renderAdminPackages() {
+        document.getElementById("adminPkgList").innerHTML = state.packages.map(p => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">
+                <div><strong>${esc(p.title)}</strong> <span style="color:var(--pink-deep); font-weight:700;">(${formatMoney(p.price)})</span></div>
+                <button type="button" class="mini-btn mini-del" onclick="deletePackageEntry('${p.id}')">حذف</button>
+            </div>
+        `).join("");
+    }
+
+    function addGalleryEntry() {
+        const caption = document.getElementById("galCaptionField").value.trim();
+        const url = document.getElementById("galImgUrl").value.trim();
+        const img = tempGalImg || url;
+        if (!img) return toast("اختاري صورة أو ضعي رابطاً");
+        state.gallery.unshift({ id: "gl_" + Date.now(), caption, img });
+        saveState();
+        document.getElementById("galCaptionField").value = "";
+        document.getElementById("galImgFile").value = "";
+        document.getElementById("galImgUrl").value = "";
+        tempGalImg = "";
+        renderGallery();
+        renderAdminGallery();
+        toast("تمت إضافة الصورة للمعرض");
+    }
+
+    function deleteGalleryEntry(id) {
+        state.gallery = state.gallery.filter(x => x.id !== id);
+        saveState();
+        renderGallery();
+        renderAdminGallery();
+        toast("تم حذف الصورة");
+    }
+
+    function renderAdminGallery() {
+        document.getElementById("adminGalList").innerHTML = state.gallery.map(g => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--pink-border);">
+                <span>${esc(g.caption || "صورة في المعرض")}</span>
+                <button type="button" class="mini-btn mini-del" onclick="deleteGalleryEntry('${g.id}')">حذف</button>
+            </div>
+        `).join("");
+    }
+
+    function renderAdminRecords() {
+        const bBox = document.getElementById("adminBookingsList");
+        const oBox = document.getElementById("adminOrdersList");
+
+        bBox.innerHTML = state.bookings.length
+            ? state.bookings.map(b => `
+                <div style="padding:10px 0; border-top:1px solid var(--pink-border);">
+                    <div><strong>${esc(b.name)}</strong> • <span style="color:var(--pink-deep); font-weight:700;">${b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار"}</span></div>
+                    <div style="font-size:0.84rem; color:var(--text-muted);">${esc(b.phone)} • ${esc(b.dateLabel)} (${esc(b.slot)}) • ${esc(b.loc)}</div>
+                    <div style="font-size:0.86rem; font-weight:700; margin:4px 0;">${esc(b.services.join(" + "))} — ${formatMoney(b.total)}</div>
+                    <div style="display:flex; gap:6px; margin-top:6px;">
+                        <button type="button" class="mini-btn mini-ok" onclick="setBookingStatus('${b.id}', 'confirmed')">تأكيد</button>
+                        <button type="button" class="mini-btn mini-edit" onclick="setBookingStatus('${b.id}', 'cancelled')">إلغاء</button>
+                        <button type="button" class="mini-btn mini-del" onclick="removeBooking('${b.id}')">حذف</button>
+                    </div>
+                </div>
+            `).join("")
+            : `<p class="block-hint">لا توجد حجوزات بعد.</p>`;
+
+        oBox.innerHTML = state.orders.length
+            ? state.orders.map(o => `
+                <div style="padding:10px 0; border-top:1px solid var(--pink-border);">
+                    <div><strong>${esc(o.name)}</strong> • <span style="color:var(--pink-deep); font-weight:700;">${o.status === "done" ? "مكتمل" : o.status === "cancelled" ? "ملغي" : "جديد"}</span></div>
+                    <div style="font-size:0.84rem; color:var(--text-muted);">${esc(o.phone)} ${o.addr ? "• " + esc(o.addr) : ""}</div>
+                    <div style="font-size:0.86rem; font-weight:700; margin:4px 0;">${esc(o.items.join(" ، "))} — ${formatMoney(o.total)}</div>
+                    <div style="display:flex; gap:6px; margin-top:6px;">
+                        <button type="button" class="mini-btn mini-ok" onclick="setOrderStatus('${o.id}', 'done')">مكتمل</button>
+                        <button type="button" class="mini-btn mini-edit" onclick="setOrderStatus('${o.id}', 'cancelled')">إلغاء</button>
+                        <button type="button" class="mini-btn mini-del" onclick="removeOrder('${o.id}')">حذف</button>
+                    </div>
+                </div>
+            `).join("")
+            : `<p class="block-hint">لا توجد طلبات منتجات بعد.</p>`;
+    }
+
+    function setBookingStatus(id, status) {
+        state.bookings = state.bookings.map(b => b.id === id ? { ...b, status } : b);
+        saveState();
+        renderSlots();
+        renderAdminRecords();
+    }
+
+    function removeBooking(id) {
+        state.bookings = state.bookings.filter(b => b.id !== id);
+        saveState();
+        renderSlots();
+        renderAdminRecords();
+    }
+
+    function setOrderStatus(id, status) {
+        state.orders = state.orders.map(o => o.id === id ? { ...o, status } : o);
+        saveState();
+        renderAdminRecords();
+    }
+
+    function removeOrder(id) {
+        state.orders = state.orders.filter(o => o.id !== id);
+        saveState();
+        renderAdminRecords();
+    }
+
+    function toast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    renderHeader();
+    renderServices();
+    renderDates();
+    renderPackages();
+    renderProducts();
+    renderCartSummary();
+    renderGallery();
+</script>
+</body>
+</html>
